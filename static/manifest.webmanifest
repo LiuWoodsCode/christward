@@ -1,0 +1,38 @@
+{
+  "id": "/",
+  "name": "Christward",
+  "short_name": "Christward",
+  "description": "A Christian companion for everyday faith. Read or listen to the Bible, save translations for offline reading, track your reading, and explore practical guides to prayer and discipleship.",
+  "categories": ["books", "education", "lifestyle"],
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f6ef",
+  "theme_color": "#f8f6ef",
+  "screenshots": [
+    {
+      "src": "/static/screenshots/desktop-dashboard.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Reading dashboard with daily verses, streaks, and translation progress"
+    },
+    {
+      "src": "/static/screenshots/mobile-reader.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Mobile Bible reader with audiobook and offline reading controls"
+    },
+    {
+      "src": "/static/screenshots/mobile-guides.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Christian guides for prayer, worship, and everyday life"
+    }
+  ],
+  "icons": [
+    {"src": "/static/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/static/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

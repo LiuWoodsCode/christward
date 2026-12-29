@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>Christward</title>
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="icon" href="/static/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/verse.js" defer></script>
+  <script src="/static/profile.js" defer></script>
+  <script src="/static/listen.js" defer></script>
+  <script src="/static/reading-time.js" defer></script>
+  <script src="/static/calendar.js" defer></script>
+  <script src="/static/offline.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <p id="status" role="status"></p>
+    <section id="dashboard" hidden>
+      <div class="dashboard-layout">
+        <div class="dashboard-reading">
+          <div class="intro dashboard-intro">
+            <h1>Your reading</h1>
+            <p id="reading-subtitle"></p>
+            <div class="dashboard-actions">
+              <a id="resume" class="primary accent-button">Read the Bible</a>
+              <a id="preferred-read" hidden></a>
+            </div>
+          </div>
+          <dl class="reading-stats" aria-label="Reading stats">
+            <div><dt>Current streak</dt><dd id="current-streak">0</dd></div>
+            <div><dt>Best streak</dt><dd id="best-streak">0</dd></div>
+            <div><dt>Days read</dt><dd id="total-days">0</dd></div>
+            <div><dt>Chapters read</dt><dd id="total-chapters">0</dd></div>
+            <div><dt>Read today</dt><dd id="today-time">0s</dd></div>
+            <div><dt>Total reading time</dt><dd id="all-time">0s</dd></div>
+          </dl>
+          <section class="reading-week" id="version-completion" hidden>
+            <h2 id="completion-version"></h2>
+            <progress id="completion-bar" aria-label="Preferred translation completion"></progress>
+            <p id="completion-count"></p>
+          </section>
+          <section class="reading-week calendar-launcher" aria-labelledby="week-heading">
+            <h2 id="week-heading"><button id="open-calendar" type="button" aria-haspopup="dialog">Last 7 days <span>View calendar →</span></button></h2>
+            <ol id="week-days"></ol>
+          </section>
+        </div>
+        <section aria-labelledby="home-verse-heading">
+          <div class="section-heading">
+            <h2 id="home-verse-heading">Verses for you</h2>
+            <a class="primary" href="#settings/home-sections">Customize</a>
+          </div>
+          <div id="home-verses"></div>
+        </section>
+      </div>
+      <footer class="home-footer">
+        <div>
+          <strong>Christward</strong>
+          <small>Server · {{ server_os }} · Python {{ python_version }}</small>
+        </div>
+        <div class="footer-actions">
+          <button id="install" hidden>Install app</button>
+          <a class="primary footer-link" href="#extra">Extra</a>
+          <a class="primary footer-link" href="#settings">Settings</a>
+        </div>
+      </footer>
+    </section>
+    <section id="library" hidden>
+      <div class="reader-toolbar"><a href="#">← Home</a></div>
+      <div class="intro">
+        <h1>Bible translations</h1>
+        <p>Choose a translation to start reading.</p>
+      </div>
+      <div class="filters">
+        <label>Find a translation <input id="search" type="search" placeholder="Name or abbreviation"></label>
+      </div>
+      <p id="count"></p>
+      <ul id="translations" class="cards"></ul>
+    </section>
+    <section id="reader" hidden>
+      <dialog id="contents-sheet" aria-labelledby="sheet-title">
+        <div class="sheet-header">
+          <h2 id="sheet-title">Table of contents</h2>
+          <form method="dialog"><button aria-label="Close table of contents">Done</button></form>
+        </div>
+        <div id="sheet-body"></div>
+      </dialog>
+      <div class="reader-toolbar">
+        <a href="#">← Home</a>
+        <div class="reader-actions">
+          <button id="listen-toggle" type="button" aria-label="Play chapter">▶ Play</button>
+          <button id="offline">Save for offline</button>
+        </div>
+      </div>
+      <audio id="chapter-audio" preload="none"></audio>
+      <p id="listen-status" role="status"></p>
+      <div class="reading-layout">
+        <aside>
+          <details id="contents" open>
+            <summary>Table of contents</summary>
+            <label for="book">Book</label>
+            <select id="book"></select>
+            <p id="chapter-label">Chapter</p>
+            <nav id="chapters" aria-labelledby="chapter-label"></nav>
+          </details>
+          <details id="notice" hidden><summary>Translation notice</summary><p id="notice-text"></p></details>
+        </aside>
+        <article>
+          <div class="reader-passage">
+            <header>
+              <p id="edition"></p>
+              <h1 id="chapter-title" tabindex="-1"></h1>
+              <p id="chapter-time"></p>
+            </header>
+            <div id="verses"></div>
+            <nav class="chapter-navigation" aria-label="Chapter navigation">
+              <a id="previous" class="primary" aria-label="Previous chapter"><span aria-hidden="true">←</span><span class="chapter-nav-label">Previous chapter</span></a>
+              <button id="open-contents" type="button" aria-haspopup="dialog"></button>
+              <a id="next" class="primary" aria-label="Next chapter"><span class="chapter-nav-label">Next chapter</span><span aria-hidden="true">→</span></a>
+            </nav>
+          </div>
+        </article>
+      </div>
+    </section>
+    {% include "extra.html" %}
+    <section id="settings-page" hidden aria-labelledby="settings-heading">
+      <div class="reader-toolbar"><a href="#">← Home</a></div>
+      <h1 id="settings-heading" tabindex="-1">Settings</h1>
+      <div class="settings-layout">
+        <div class="settings-fields">
+          <label>Theme
+            <select id="theme">
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="oled-dark">OLED Dark</option>
+              <option value="churchwood-brown">Churchwood Brown</option>
+              <option value="glam-girl-light">Glam Girl Light</option>
+              <option value="glam-girl-dark">Glam Girl Dark</option>
+              <option value="custom">Custom</option>
+            </select>
+          </label>
+          <fieldset id="custom-theme" hidden>
+            <legend>Custom colors</legend>
+            <div class="palette-fields">
+              <label>Background <input type="color" name="background" value="#f8f6ef"></label>
+              <label>Surface <input type="color" name="surface" value="#fffdf7"></label>
+              <label>Text <input type="color" name="text" value="#252921"></label>
+              <label>Accent <input type="color" name="accent" value="#315947"></label>
+              <label>Borders <input type="color" name="border" value="#dcded0"></label>
+            </div>
+            <button type="button" id="reset-custom-theme">Reset colors</button>
+          </fieldset>
+          <label>Language <select id="language"></select></label>
+          <label>Preferred version <select id="preferred-version"></select></label>
+          <fieldset id="audio-voice-settings">
+            <legend>Audiobook voice</legend>
+            <div class="audio-voice-fields">
+              <label>Audio language <select id="audio-language"></select></label>
+              <label>Voice <select id="audio-voice"></select></label>
+            </div>
+            <p id="audio-voice-status">Loading voices…</p>
+          </fieldset>
+          <fieldset id="offline-settings">
+            <legend>Offline storage</legend>
+            <div class="offline-options">
+              <div>
+                <button id="refresh-offline-client" type="button">Refresh offline app</button>
+                <p>Replace the service worker and download the current app files again.</p>
+                <p id="offline-client-status" role="status"></p>
+              </div>
+              <div>
+                <button id="download-preferred-bible" type="button">Download preferred Bible</button>
+                <p id="offline-bible-description">Save every chapter in your preferred translation for offline reading.</p>
+                <p id="offline-bible-status" role="status"></p>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset id="privacy-options">
+            <legend>Privacy</legend>
+            <p>Choose what to track from now on. Turning a setting off keeps the stats you already saved.</p>
+            <div class="privacy-choices">
+              <label><input type="checkbox" name="streak" checked> Reading days and streaks</label>
+              <label><input type="checkbox" name="chapters" checked> Chapters read each day</label>
+              <label><input type="checkbox" name="completion" checked> Translation completion</label>
+              <label><input type="checkbox" name="chapterTime" checked> Time spent on each chapter</label>
+              <label><input type="checkbox" name="dailyTime" checked> Daily reading time</label>
+              <label><input type="checkbox" name="totalTime" checked> Total reading time</label>
+              <label><input type="checkbox" name="position" checked> Last reading position</label>
+            </div>
+            <button id="delete-stats" type="button">Delete all saved stats</button>
+            <p id="privacy-status" role="status"></p>
+          </fieldset>
+          <section class="phrase-settings" aria-labelledby="phrase-heading">
+            <h3 id="phrase-heading">Reading profile passphrase</h3>
+            <p>Use these four words to open this profile on another browser. Anyone with the phrase can open it.</p>
+            <p><code id="settings-phrase" hidden></code></p>
+            <button id="reveal-phrase" type="button">Show my phrase</button>
+            <button id="replace-phrase" type="button">Get a new phrase</button>
+            <form id="switch-profile">
+              <label>Use a different passphrase in this browser
+                <input id="other-phrase" type="password" required autocapitalize="none" spellcheck="false">
+              </label>
+              <button>Switch profile</button>
+            </form>
+            <p id="profile-status" role="status"></p>
+          </section>
+        </div>
+        <fieldset id="home-sections">
+          <legend>Home verse sections · English KJV</legend>
+          <ol id="section-options"></ol>
+          <p id="section-order-status" class="visually-hidden" role="status"></p>
+        </fieldset>
+      </div>
+    </section>
+  </main>
+  <nav class="app-viewbar" aria-label="Main navigation">
+    <a href="#" data-view="home" aria-current="page"><span aria-hidden="true">⌂</span>Home</a>
+    <a href="#extra" data-view="extra"><span aria-hidden="true">▦</span>Extra</a>
+    <a href="#settings" data-view="settings"><span aria-hidden="true">⚙︎</span>Settings</a>
+  </nav>
+  <dialog id="reading-calendar" class="verse-panel" aria-labelledby="calendar-heading">
+    <header class="verse-panel-header">
+      <h2 id="calendar-heading">Reading calendar</h2>
+      <form method="dialog"><button>Done</button></form>
+    </header>
+    <div class="calendar-navigation">
+      <button id="calendar-previous" type="button" aria-label="Previous month">←</button>
+      <h3 id="calendar-month-title" aria-live="polite"></h3>
+      <button id="calendar-next" type="button" aria-label="Next month">→</button>
+    </div>
+    <form id="calendar-jump">
+      <label>Month <select id="calendar-month"></select></label>
+      <label>Year <input id="calendar-year" type="number" min="1" max="9999" required></label>
+      <button>Go</button>
+      <button id="calendar-today" type="button">Today</button>
+    </form>
+    <div id="calendar-weekdays" aria-hidden="true"></div>
+    <div id="calendar-days" aria-label="Days of the month"></div>
+    <p class="calendar-key">Filled days count toward your streak. A dot marks timed reading.</p>
+    <section id="calendar-day-details" aria-labelledby="calendar-day-title" aria-live="polite">
+      <h3 id="calendar-day-title"></h3>
+      <dl class="reading-stats">
+        <div><dt>Reading time</dt><dd id="calendar-day-time"></dd></div>
+        <div><dt>Chapters read</dt><dd id="calendar-day-chapters"></dd></div>
+        <div><dt>Streak credit</dt><dd id="calendar-day-credit"></dd></div>
+      </dl>
+      <ul id="calendar-day-versions"></ul>
+    </section>
+  </dialog>
+  <dialog id="welcome-dialog" class="verse-panel" aria-labelledby="welcome-heading">
+    <header class="verse-panel-header"><h2 id="welcome-heading">Your reading profile</h2></header>
+    <p>Save these four words. Enter them in Settings on another browser to bring your reading history and preferences with you.</p>
+    <p><code id="welcome-phrase"></code></p>
+    <form method="dialog"><button class="accent-button">Start reading</button></form>
+  </dialog>
+  <dialog id="verse-dialog" class="verse-panel" aria-labelledby="verse-reference">
+    <header class="verse-panel-header">
+      <h2 id="verse-reference"></h2>
+      <form method="dialog"><button>Done</button></form>
+    </header>
+    <blockquote id="selected-verse" dir="auto"></blockquote>
+    <div class="verse-actions">
+      <button id="copy-verse">Copy verse</button>
+      <button id="copy-citation">Copy citation</button>
+      <button id="create-image" class="accent-button">Create image</button>
+    </div>
+    <p id="copy-status" role="status"></p>
+    <textarea id="manual-copy" aria-label="Text to copy" readonly hidden></textarea>
+  </dialog>
+  <dialog id="image-dialog" class="verse-panel" aria-labelledby="image-heading">
+    <header class="verse-panel-header">
+      <h2 id="image-heading">Verse image</h2>
+      <form method="dialog"><button>Done</button></form>
+    </header>
+    <div class="image-layout">
+      <div class="image-preview">
+        <canvas id="verse-preview" role="img" aria-label="Verse image preview"></canvas>
+      </div>
+      <form id="image-controls">
+        <label>Size
+          <select id="image-size">
+            <option value="1080x1350">Instagram portrait · 1080 × 1350</option>
+            <option value="1080x1080">Instagram square · 1080 × 1080</option>
+            <option value="1080x1920">Story / Reel · 1080 × 1920</option>
+            <option value="1200x630">Landscape post · 1200 × 630</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+        <div id="custom-dimensions" class="image-options" hidden>
+          <label>Width (px)<input id="image-width" type="number" min="256" max="4096" value="1080" required></label>
+          <label>Height (px)<input id="image-height" type="number" min="256" max="4096" value="1350" required></label>
+        </div>
+        <div class="image-options">
+          <label>Font
+            <select id="image-font">
+              <option value="Georgia, serif">Georgia</option>
+              <option value="Baskerville, 'Times New Roman', serif">Baskerville</option>
+              <option value="system-ui, sans-serif">System sans</option>
+              <option value="Arial, sans-serif">Arial</option>
+              <option value="'Courier New', monospace">Courier</option>
+            </select>
+          </label>
+          <label>Alignment
+            <select id="image-align"><option value="start">Start</option><option value="center">Center</option><option value="end">End</option></select>
+          </label>
+        </div>
+        <label>Text size <input id="image-text-size" type="range" min="45" max="115" value="90"></label>
+        <label>Citation position
+          <select id="image-reference-position"><option value="after">Below verse</option><option value="before">Above verse</option></select>
+        </label>
+        <div class="image-options">
+          <label class="color-option">Background <input id="image-background" type="color" value="#ece2d5"></label>
+          <label class="color-option">Text <input id="image-foreground" type="color" value="#27231e"></label>
+        </div>
+        <div class="image-options">
+          <label class="check-option"><input id="image-highlight" type="checkbox"> Highlight verse</label>
+          <label class="color-option">Highlight <input id="image-highlight-color" type="color" value="#ffc6df" disabled></label>
+        </div>
+        <button id="image-theme-colors" type="button">Use theme colors</button>
+        <p id="image-status" role="status"></p>
+        <button id="download-image" type="submit" class="accent-button">Download PNG</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>

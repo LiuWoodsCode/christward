@@ -1,0 +1,82 @@
+<section id="extra-pages" hidden>
+  <section class="extra-page" id="extra-index" hidden aria-labelledby="extra-heading">
+    <nav class="reader-toolbar"><a href="#">← Home</a></nav>
+    <h1 id="extra-heading" tabindex="-1">Extra</h1>
+    <p class="extra-intro">Practical Christian guides for prayer, conversation, and everyday life.</p>
+    <div class="extra-directory">
+      {% for title, guides in extra_sections %}
+        <section class="extra-group">
+          <h2>{{ title }}</h2>
+          <ul class="cards extra-cards">
+            {% for guide in guides %}
+              <li><a href="#extra/{{ guide.slug }}"><strong>{{ guide.title }}</strong><small>{{ guide.intro }}</small></a></li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+    </div>
+  </section>
+  {% for section, guides in extra_sections %}
+    {% for guide in guides %}
+      <section class="extra-page extra-guide" id="extra-{{ guide.slug }}" hidden aria-labelledby="extra-title-{{ guide.slug }}">
+        <nav class="reader-toolbar"><a href="#extra">← Extra</a></nav>
+        <div class="extra-guide-layout">
+          <div class="extra-content">
+            <h1 id="extra-title-{{ guide.slug }}" tabindex="-1">{{ guide.title }}</h1>
+            <p class="extra-intro">{{ guide.intro }}</p>
+            {% if guide.slug == "ten-commandments" %}
+              <p>Christian traditions group and number these commands differently. This guide follows their order in Exodus 20.</p>
+            {% endif %}
+            <div class="extra-steps">
+              {% for step in guide.steps %}
+                <section id="extra-step-{{ guide.slug }}-{{ loop.index }}">
+                  <h2 tabindex="-1">{{ step[0] }}</h2>
+                  {% if step[1] is string %}
+                    <p>{{ step[1] }}</p>
+                  {% else %}
+                    <ul class="extra-examples">
+                      {% for example in step[1] %}
+                        <li>{{ example }}</li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                  {% if step|length > 2 and step[2] %}
+                    <p class="extra-note">{{ step[2] }}</p>
+                  {% endif %}
+                  {% if step|length > 3 %}
+                    <p class="extra-note">
+                      {% for title, href in step[3] %}
+                        <a href="{{ href }}">{{ title }}</a>{% if not loop.last %} · {% endif %}
+                      {% endfor %}
+                    </p>
+                  {% endif %}
+                </section>
+              {% endfor %}
+            </div>
+          </div>
+          <aside class="extra-sidebar">
+            <nav class="extra-outline" aria-label="On this page">
+              <h2>On this page</h2>
+              <ul>
+                {% for step in guide.steps %}
+                  <li><a href="#extra/{{ guide.slug }}/{{ loop.index }}">{{ step[0] }}</a></li>
+                {% endfor %}
+              </ul>
+            </nav>
+            <nav class="extra-links" aria-labelledby="extra-links-{{ guide.slug }}">
+              <h2 id="extra-links-{{ guide.slug }}">Scripture behind this guide</h2>
+              <ul>
+                {% for title, href in guide.links %}
+                  <li><a class="primary" href="{{ href }}">{{ title }}</a></li>
+                {% endfor %}
+              </ul>
+            </nav>
+            {% if guide.background %}
+              <p class="extra-note">Background reading. <a href="{{ guide.background[1] }}">{{ guide.background[0] }}</a></p>
+            {% endif %}
+          </aside>
+        </div>
+      </section>
+    {% endfor %}
+  {% endfor %}
+</section>
