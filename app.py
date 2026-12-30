@@ -7,7 +7,7 @@ import re
 import ssl
 import subprocess
 import threading
-
+import os
 from collections import OrderedDict
 from dataclasses import dataclass
 from functools import lru_cache
@@ -806,9 +806,11 @@ def parse_args():
 if __name__ == "__main__":
     args = parse_args()
 
-    RESOURCE_CACHE.max_bytes = (
-        args.cache_mib * MIB
-    )
+    RESOURCE_CACHE = ResourceCache(
+    max_bytes=int(
+        os.environ.get("CHRISTWARD_CACHE_MIB", "2048")
+    ) * MIB
+)
 
     app.config["TEMPLATES_AUTO_RELOAD"] = args.debug
 
