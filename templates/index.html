@@ -323,12 +323,33 @@
         </label>
         <div class="image-options">
           <label class="color-option">Background <input id="image-background" type="color" value="#ece2d5"></label>
-          <label class="color-option">Text <input id="image-foreground" type="color" value="#27231e"></label>
+          <label class="color-option">Verse color <input id="image-foreground" type="color" value="#27231e"></label>
         </div>
         <div class="image-options">
           <label class="check-option"><input id="image-highlight" type="checkbox"> Highlight verse</label>
           <label class="color-option">Highlight <input id="image-highlight-color" type="color" value="#ffc6df" disabled></label>
         </div>
+        <div class="image-options">
+          <label class="color-option">Citation color <input id="image-citation-color" type="color" value="#27231e"></label>
+          <label class="check-option"><input id="image-show-version" type="checkbox" checked> Show version</label>
+        </div>
+        <details>
+          <summary>More customization</summary>
+          <label>Citation size (%) <input id="image-citation-size" type="range" min="30" max="100" value="58"></label>
+          <label>Line spacing (%) <input id="image-line-spacing" type="range" min="100" max="200" value="136"></label>
+          <label>Margins (%) <input id="image-padding" type="range" min="3" max="25" value="10.5" step="0.5"></label>
+          <label>Citation gap (%) <input id="image-gap" type="range" min="0" max="200" value="68"></label>
+          <label>Vertical alignment <select id="image-vertical"><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+          <label>Verse style <select id="image-verse-style"><option value="normal">Regular</option><option value="bold">Bold</option><option value="italic">Italic</option><option value="italic bold">Bold italic</option></select></label>
+          <label>Citation style <select id="image-citation-style"><option value="bold">Bold</option><option value="normal">Regular</option><option value="italic">Italic</option><option value="italic bold">Bold italic</option></select></label>
+          <label class="check-option"><input id="image-show-citation" type="checkbox" checked> Show citation</label>
+          <label class="check-option"><input id="image-transparent" type="checkbox"> Transparent background</label>
+          <label class="check-option"><input id="image-gradient" type="checkbox"> Gradient background</label>
+          <label class="color-option">Gradient end <input id="image-gradient-color" type="color" value="#ffc6df"></label>
+          <label class="check-option"><input id="image-border" type="checkbox"> Decorative border</label>
+          <label class="color-option">Border color <input id="image-border-color" type="color" value="#27231e"></label>
+        </details>
+        <button id="image-reset" type="button">Reset image settings</button>
         <button id="image-theme-colors" type="button">Use theme colors</button>
         <p id="image-status" role="status"></p>
         <button id="download-image" type="submit" class="accent-button">Download PNG</button>

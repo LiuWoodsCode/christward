@@ -98,10 +98,32 @@ function drawVerseImage() {
   preview.lang = selectedVerse.lang;
   preview.setAttribute("aria-label", `${selectedVerse.citation} verse image preview`);
   const context = preview.getContext("2d");
-  context.fillStyle = imageField("background").value;
-  context.fillRect(0, 0, width, height);
+  const transparent = imageField("transparent").checked;
+  const gradient = imageField("gradient").checked;
+  const showCitation = imageField("show-citation").checked;
+  imageField("background").disabled = transparent;
+  imageField("gradient").disabled = transparent;
+  imageField("gradient-color").disabled = transparent || !gradient;
+  for (const name of ["show-version", "citation-color", "citation-size", "citation-style", "reference-position", "gap"]) imageField(name).disabled = !showCitation;
+  imageField("border-color").disabled = !imageField("border").checked;
+  if (!transparent) {
+    context.fillStyle = imageField("background").value;
+    if (gradient) {
+      const fill = context.createLinearGradient(0, 0, width, height);
+      fill.addColorStop(0, imageField("background").value);
+      fill.addColorStop(1, imageField("gradient-color").value);
+      context.fillStyle = fill;
+    }
+    context.fillRect(0, 0, width, height);
+  }
   const shortEdge = Math.min(width, height);
-  const pad = shortEdge * .105;
+  const pad = shortEdge * Number(imageField("padding").value) / 100;
+  if (imageField("border").checked) {
+    const inset = pad * .35;
+    context.strokeStyle = imageField("border-color").value;
+    context.lineWidth = Math.max(1, shortEdge * .003);
+    context.strokeRect(inset, inset, width - 2 * inset, height - 2 * inset);
+  }
   const maxWidth = width - 2 * pad;
   const font = imageField("font").value;
   const foreground = imageField("foreground").value;
@@ -111,18 +133,21 @@ function drawVerseImage() {
   context.textAlign = alignment;
   context.textBaseline = "middle";
   const x = alignment === "center" ? width / 2 : (alignment === "start") !== rtl ? pad : width - pad;
-  const citation = `${selectedVerse.citation} · ${selectedVerse.edition}`;
+  const citation = imageField("show-version").checked && selectedVerse.edition
+    ? `${selectedVerse.citation} · ${selectedVerse.edition}` : selectedVerse.citation;
+  const verseStyle = imageField("verse-style").value;
+  const citationStyle = imageField("citation-style").value;
   let fontSize = shortEdge * .072 * Number(imageField("text-size").value) / 100;
   let metrics;
   do {
-    context.font = `${fontSize}px ${font}`;
+    context.font = `${verseStyle} ${fontSize}px ${font}`;
     const lines = wrapCanvasText(context, selectedVerse.verse, maxWidth);
-    const lineHeight = fontSize * 1.36;
-    const citationSize = fontSize * .58;
-    context.font = `bold ${citationSize}px ${font}`;
-    const citationLines = wrapCanvasText(context, citation, maxWidth);
+    const lineHeight = fontSize * Number(imageField("line-spacing").value) / 100;
+    const citationSize = fontSize * Number(imageField("citation-size").value) / 100;
+    context.font = `${citationStyle} ${citationSize}px ${font}`;
+    const citationLines = showCitation ? wrapCanvasText(context, citation, maxWidth) : [];
     const citationHeight = citationSize * 1.35;
-    const gap = fontSize * .68;
+    const gap = showCitation ? fontSize * Number(imageField("gap").value) / 100 : 0;
     const blockHeight = lines.length * lineHeight + gap + citationHeight * citationLines.length;
     metrics = { lines, lineHeight, citationSize, citationLines, citationHeight, gap, blockHeight };
     if (blockHeight <= height - 2 * pad || fontSize <= 1) break;
@@ -130,10 +155,11 @@ function drawVerseImage() {
   } while (true);
 
   const { lines, lineHeight, citationSize, citationLines, citationHeight, gap, blockHeight } = metrics;
-  let y = (height - blockHeight) / 2;
+  const vertical = imageField("vertical").value;
+  let y = vertical === "top" ? pad : vertical === "bottom" ? height - pad - blockHeight : (height - blockHeight) / 2;
   const drawCitation = () => {
-    context.font = `bold ${citationSize}px ${font}`;
-    context.fillStyle = foreground;
+    context.font = `${citationStyle} ${citationSize}px ${font}`;
+    context.fillStyle = imageField("citation-color").value;
     for (const line of citationLines) {
       context.fillText(line, x, y + citationHeight / 2, maxWidth);
       y += citationHeight;
@@ -144,7 +170,7 @@ function drawVerseImage() {
     drawCitation();
     y += gap;
   }
-  context.font = `${fontSize}px ${font}`;
+  context.font = `${verseStyle} ${fontSize}px ${font}`;
   for (const line of lines) {
     const center = y + lineHeight / 2;
     if (highlight && line) {
@@ -173,10 +199,17 @@ imageField("theme-colors")?.addEventListener("click", () => {
   };
   imageField("background").value = hex("--bg") || imageField("background").defaultValue;
   imageField("foreground").value = hex("--ink") || imageField("foreground").defaultValue;
+  imageField("citation-color").value = hex("--ink") || imageField("citation-color").defaultValue;
+  imageField("border-color").value = hex("--accent") || imageField("border-color").defaultValue;
+  imageField("gradient-color").value = hex("--surface") || imageField("gradient-color").defaultValue;
   imageField("highlight-color").value = hex("--soft") || hex("--surface") || imageField("highlight-color").defaultValue;
   drawVerseImage();
 });
 
+imageField("reset").addEventListener("click", () => {
+  imageControls.reset();
+  drawVerseImage();
+});
 imageControls.addEventListener("input", drawVerseImage);
 imageControls.addEventListener("submit", event => {
   event.preventDefault();
