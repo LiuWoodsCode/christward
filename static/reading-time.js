@@ -59,10 +59,10 @@ function rememberChapterCount(id, total) {
 
 function readingTimeMode(visit, now) {
   const selected = document.querySelector("#verse-dialog[open], #image-dialog[open]");
-  if (document.hidden || !document.hasFocus() || selected || !timeMetrics().length) return null;
+  if (!timeMetrics().length) return null;
   if (loadedChapter === visit.chapter && chapterPlayer && !chapterPlayer.paused &&
-      !chapterPlayer.seeking && chapterPlayer.readyState >= 3) return "audio";
-  if (now < visit.activeUntil) return "text";
+      !chapterPlayer.seeking && !chapterPlayer.ended) return "audio";
+  if (!document.hidden && document.hasFocus() && !selected && now < visit.activeUntil) return "text";
   return null;
 }
 
@@ -89,20 +89,19 @@ function sampleReadingTime(nextMode = true) {
   const now = Date.now();
   const audioPosition = chapterPlayer?.currentTime ?? 0;
   const elapsed = now - visit.sampledAt;
-  if (elapsed > 0 && elapsed <= samplePeriod * 3) {
-    if (visit.mode === "text") {
-      addReadingInterval(visit.time, visit.sampledAt, Math.min(now, visit.activeUntil));
-    } else if (visit.mode === "audio") {
-      // Require advancing media and cap the sample at real time.
-      const played = chapterPlayer?.seeking ? 0 : (audioPosition - visit.audioPosition) * 1000;
-      if (played > 0 && played <= elapsed * Math.max(chapterPlayer.playbackRate, 1) + 500) {
-        const duration = Math.min(played, elapsed);
-        addReadingInterval(visit.audio, now - duration, now);
-      }
+  if (elapsed > 0 && visit.mode === "text" && elapsed <= samplePeriod * 3) {
+    addReadingInterval(visit.time, visit.sampledAt, Math.min(now, visit.activeUntil));
+  } else if (elapsed > 0 && visit.mode === "audio" && loadedChapter === visit.chapter && !chapterPlayer.seeking) {
+    // Background timers can run late. Credit only media progress, capped at elapsed wall time.
+    const played = (audioPosition - visit.audioPosition) * 1000;
+    if (played > 0 && played <= elapsed * Math.max(visit.playbackRate, 1) + 500) {
+      const duration = Math.min(played, elapsed);
+      addReadingInterval(visit.audio, now - duration, now);
     }
   }
   visit.sampledAt = now;
   visit.audioPosition = audioPosition;
+  visit.playbackRate = chapterPlayer?.playbackRate ?? 1;
   visit.mode = nextMode ? readingTimeMode(visit, now) : null;
   displayChapterTime();
 }
@@ -178,15 +177,12 @@ function noteReadingScroll() {
 
 function readingTimeTransition() {
   sampleReadingTime();
-  if (timedVisit && !timedVisit.mode) checkpointReadingTime();
+  if (timedVisit && (document.hidden || !timedVisit.mode)) checkpointReadingTime();
 }
 
 window.addEventListener("focus", readingTimeTransition);
 window.addEventListener("blur", readingTimeTransition);
-window.addEventListener("pagehide", () => {
-  sampleReadingTime(false);
-  checkpointReadingTime();
-});
+window.addEventListener("pagehide", readingTimeTransition);
 window.addEventListener("pageshow", readingTimeTransition);
 document.addEventListener("visibilitychange", readingTimeTransition);
 
@@ -196,7 +192,7 @@ for (const id of ["verse-dialog", "image-dialog"]) {
   if (dialog) readingDialogObserver.observe(dialog, { attributes: true, attributeFilter: ["open"] });
 }
 
-for (const event of ["playing", "pause", "waiting", "seeking", "seeked", "ended"]) {
+for (const event of ["playing", "pause", "waiting", "seeking", "seeked", "ended", "ratechange"]) {
   chapterPlayer?.addEventListener(event, readingTimeTransition);
 }
 
