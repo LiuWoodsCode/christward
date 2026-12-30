@@ -2,6 +2,7 @@ import asyncio
 import fcntl
 import json
 import logging
+import re
 import shutil
 import subprocess
 import threading
@@ -127,31 +128,58 @@ def edge_voice_catalog():
     return asyncio.run(edge_tts.list_voices())
 
 
-def edge_voice_for_language(language):
-    aliases = {"grc": "el", "nb": "no", "pt": "pt", "zh": "zh"}
-    code = aliases.get(language, language).lower()
-    voices = [voice for voice in edge_voice_catalog() if voice.get("Locale", "").lower().startswith(code + "-")]
-    if not voices:
-        abort(422, "Edge TTS has no voice for this translation's language.")
-    preferred = {
-        "en": "en-US-AriaNeural", "es": "es-ES-ElviraNeural", "fr": "fr-FR-DeniseNeural",
-        "hi": "hi-IN-SwaraNeural", "it": "it-IT-ElsaNeural", "ja": "ja-JP-NanamiNeural",
-        "pt": "pt-BR-FranciscaNeural", "zh": "zh-CN-XiaoxiaoNeural",
-    }.get(code)
-    return next((voice["ShortName"] for voice in voices if voice.get("ShortName") == preferred),
-                sorted(voices, key=lambda voice: voice.get("ShortName", ""))[0]["ShortName"])
+EDGE_LANGUAGE_ALIASES = {"grc": "el", "tl": "fil"}
+EDGE_DEFAULT_VOICES = {
+    "en": "en-US-AriaNeural", "es": "es-ES-ElviraNeural", "fr": "fr-FR-DeniseNeural",
+    "hi": "hi-IN-SwaraNeural", "it": "it-IT-ElsaNeural", "ja": "ja-JP-NanamiNeural",
+    "pt": "pt-BR-FranciscaNeural", "zh": "zh-CN-XiaoxiaoNeural",
+}
 
 
-def synthesize_edge(mp3, paragraphs, language):
+def valid_edge_voice(language, voice):
+    if not isinstance(voice, str) or not re.fullmatch(r"[a-z]{2,8}(?:-[A-Za-z0-9]+){2,8}", voice):
+        return False
+    return voice.split("-", 1)[0] == EDGE_LANGUAGE_ALIASES.get(language, language)
+
+
+def edge_voice_options():
+    grouped = {}
+    for voice in sorted(edge_voice_catalog(), key=lambda item: item["ShortName"]):
+        code = voice["Locale"].split("-", 1)[0]
+        voice_id = voice["ShortName"]
+        if valid_edge_voice(code, voice_id):
+            grouped.setdefault(code, []).append({
+                "id": voice_id,
+                "name": voice.get("FriendlyName") or voice_id,
+            })
+
+    options = {}
+    for code, choices in grouped.items():
+        default = next((choice["id"] for choice in choices if choice["id"] == EDGE_DEFAULT_VOICES.get(code)),
+                       choices[0]["id"])
+        options[code] = {"default": default, "choices": choices}
+    for language, code in EDGE_LANGUAGE_ALIASES.items():
+        if code in options:
+            options[language] = options[code]
+    return options
+
+
+def synthesize_edge(mp3, paragraphs, language, voice):
     try:
         import edge_tts
     except ImportError:
         abort(503, "Install the edge-tts requirement in the Python environment running Flask.")
-    voice = edge_voice_for_language(language)
+    available = edge_voice_options().get(language)
+    if not available:
+        abort(422, "Edge TTS has no voice for this translation's language.")
+    if voice is None:
+        voice = available["default"]
+    elif not any(choice["id"] == voice for choice in available["choices"]):
+        abort(400, "That Edge TTS voice is unavailable for this translation.")
     asyncio.run(edge_tts.Communicate("\n\n".join(paragraphs), voice).save(str(mp3)))
 
 
-def generate_audio(destination, book, chapter, edition, language, engine, kokoro_assets):
+def generate_audio(destination, book, chapter, edition, language, engine, kokoro_assets, edge_voice):
     encoder = shutil.which("ffmpeg")
     if not encoder:
         abort(503, "Install FFmpeg to generate chapter audio.")
@@ -169,8 +197,8 @@ def generate_audio(destination, book, chapter, edition, language, engine, kokoro
             synthesize_espeak(wav, paragraphs, language)
             source_audio = wav
         else:
-            synthesize_edge(mp3, paragraphs, language)
-            source_audio = mp3
+            source_audio = wav.with_name("edge-source.mp3")
+            synthesize_edge(source_audio, paragraphs, language, edge_voice)
         metadata = {
             "title": title,
             "album": f"{book['name']} · {edition}",
@@ -190,13 +218,13 @@ def generate_audio(destination, book, chapter, edition, language, engine, kokoro
         mp3.replace(destination)
 
 
-def _generate_under_lock(app, destination, book, chapter, edition, language, engine, kokoro_assets):
+def _generate_under_lock(app, destination, book, chapter, edition, language, engine, kokoro_assets, edge_voice):
     with app.app_context():
         lock_path = Path(current_app.config["CHAPTER_AUDIO_DIR"]) / ".generation.lock"
         with lock_path.open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             if not destination.is_file():
-                generate_audio(destination, book, chapter, edition, language, engine, kokoro_assets)
+                generate_audio(destination, book, chapter, edition, language, engine, kokoro_assets, edge_voice)
 
 
 def chapter_audio(source, edition, book_number, chapter, requested_voice=None, requested_engine="kokoro"):
@@ -215,6 +243,7 @@ def chapter_audio(source, edition, book_number, chapter, requested_voice=None, r
     if engine is None:
         abort(400, "Choose eSpeak, Kokoro, or Edge TTS.")
     kokoro_assets = None
+    edge_voice = None
     if engine == "kokoro" and requested_voice is not None and requested_voice not in VOICE_LOCALES.get(language, {}):
         abort(400, "That voice does not support this translation's language.")
     if engine == "kokoro" and language in KOKORO_VOICES:
@@ -233,6 +262,11 @@ def chapter_audio(source, edition, book_number, chapter, requested_voice=None, r
         root = root / "espeak-v1" / language
     else:
         root = root / "edge-tts-v1" / language
+        if requested_voice is not None:
+            if not valid_edge_voice(language, requested_voice):
+                abort(400, "That voice does not support this translation's language.")
+            edge_voice = requested_voice
+            root = root / edge_voice
     destination = root / source.stem / f"{book_number}-{chapter}-{modified}.mp3"
     if not destination.is_file():
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -257,7 +291,7 @@ def chapter_audio(source, edition, book_number, chapter, requested_voice=None, r
             if future is None:
                 app = current_app._get_current_object()
                 AUDIO_JOBS[destination] = AUDIO_EXECUTOR.submit(
-                    _generate_under_lock, app, destination, book, chapter, edition, language, engine, kokoro_assets
+                    _generate_under_lock, app, destination, book, chapter, edition, language, engine, kokoro_assets, edge_voice
                 )
         return {"status": "generating", "engine": engine}, 202, {
             "Retry-After": "2", "Cache-Control": "no-store"

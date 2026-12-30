@@ -9,6 +9,9 @@ let changingProfile = false;
 let deletingStats = false;
 let verseTopics = {};
 let audiobookVoices = {};
+let edgeAudiobookVoices;
+let edgeVoiceLoad;
+let edgeVoiceLoadFailed = false;
 const sectionVerses = new Map();
 
 async function profileRequest(path = "", { method = "GET", phrase = readingPhrase, changes } = {}) {
@@ -63,13 +66,17 @@ function normalizeProfile(profile) {
 
 function applyLocalChange(change) {
   if (change.settings) {
-    const { tracking, audioVoices, ...settings } = change.settings;
+    const { tracking, audioVoices, edgeAudioVoices, ...settings } = change.settings;
     Object.assign(readingProfile.settings, settings);
     if (tracking) Object.assign(readingProfile.settings.tracking ??= {}, tracking);
-    if (audioVoices) {
-      const choices = readingProfile.settings.audioVoices ??= {};
-      for (const [code, voice] of Object.entries(audioVoices)) {
-        if (voice === null || voice === audiobookVoices[code]?.default) delete choices[code];
+    for (const [name, updates, catalog] of [
+      ["audioVoices", audioVoices, audiobookVoices],
+      ["edgeAudioVoices", edgeAudioVoices, undefined],
+    ]) {
+      if (!updates) continue;
+      const choices = readingProfile.settings[name] ??= {};
+      for (const [code, voice] of Object.entries(updates)) {
+        if (voice === null || voice === catalog?.[code]?.default) delete choices[code];
         else choices[code] = voice;
       }
     }
@@ -164,6 +171,21 @@ function updateVersionOptions() {
   if (select.selectedIndex < 0) select.value = "";
 }
 
+function loadEdgeVoices() {
+  if (edgeVoiceLoad || edgeAudiobookVoices || edgeVoiceLoadFailed) return;
+  edgeVoiceLoad = fetch("/api/audio/edge-voices").then(response => {
+    if (!response.ok) throw new Error("Edge TTS voices unavailable");
+    return response.json();
+  }).then(voices => {
+    edgeAudiobookVoices = voices;
+  }).catch(() => {
+    edgeVoiceLoadFailed = true;
+  }).finally(() => {
+    edgeVoiceLoad = undefined;
+    renderAudioVoiceSettings();
+  });
+}
+
 function renderAudioVoiceSettings() {
   const languages = $("audio-language");
   const voices = $("audio-voice");
@@ -178,25 +200,30 @@ function renderAudioVoiceSettings() {
     const preferred = $("preferred-version").value;
     const suggested = preferred ? languageCode(preferred)
       : (language.value === "auto" ? language.dataset.detected : language.value);
-    if (audiobookVoices[suggested]) languages.value = suggested;
-    else if (audiobookVoices.en) languages.value = "en";
+    if (names.has(suggested)) languages.value = suggested;
+    else if (names.has("en")) languages.value = "en";
   }
 
-  const available = audiobookVoices[languages.value];
+  const available = (engine === "edge" ? edgeAudiobookVoices : audiobookVoices)?.[languages.value];
   voices.replaceChildren();
   languages.disabled = false;
-  $("audio-voice-label").hidden = engine !== "kokoro";
-  voices.disabled = engine !== "kokoro" || !available;
+  $("audio-voice-label").hidden = engine === "espeak";
+  voices.disabled = engine === "espeak" || !available;
   if (engine === "espeak") {
     $("audio-voice-status").textContent = "eSpeak uses the voices installed on the server and works offline.";
     return;
   }
-  if (engine === "edge") {
-    $("audio-voice-status").textContent = "Edge TTS needs internet access and sends the chapter text to Microsoft's online speech service.";
+  if (engine === "edge" && !edgeAudiobookVoices) {
+    loadEdgeVoices();
+    $("audio-voice-status").textContent = edgeVoiceLoadFailed
+      ? "Could not load Edge TTS voices. Reconnect and reload to try again."
+      : "Loading Edge TTS voices…";
     return;
   }
   if (!available) {
-    $("audio-voice-status").textContent = "Kokoro does not have a voice for this language. Choose eSpeak or Edge TTS.";
+    $("audio-voice-status").textContent = engine === "edge"
+      ? "Edge TTS does not have a voice for this language."
+      : "Kokoro does not have a voice for this language. Choose eSpeak or Edge TTS.";
     return;
   }
   const defaultVoice = available.choices.find(choice => choice.id === available.default);
@@ -204,9 +231,12 @@ function renderAudioVoiceSettings() {
   for (const voice of available.choices) {
     if (voice.id !== available.default) option(voices, voice.id, voice.name);
   }
-  voices.value = readingProfile.settings.audioVoices?.[languages.value] || "";
+  const setting = engine === "edge" ? "edgeAudioVoices" : "audioVoices";
+  voices.value = readingProfile.settings[setting]?.[languages.value] || "";
   if (voices.selectedIndex < 0) voices.value = "";
-  $("audio-voice-status").textContent = "This voice applies to audiobooks in the selected language.";
+  $("audio-voice-status").textContent = engine === "edge"
+    ? "Edge TTS needs internet access and sends the chapter text to Microsoft's online speech service."
+    : "This voice applies to audiobooks in the selected language.";
 }
 
 function paletteInputs() {
@@ -585,13 +615,14 @@ function setupProfileControls() {
   $("preferred-version").onchange = () => updateSettings({ version: $("preferred-version").value });
   if ($("audio-language") && $("audio-voice")) {
     $("audio-engine").onchange = () => {
+      edgeVoiceLoadFailed = false;
       updateSettings({ audioEngine: $("audio-engine").value });
-      renderAudioVoiceSettings();
     };
     $("audio-language").onchange = renderAudioVoiceSettings;
-    $("audio-voice").onchange = () => updateSettings({
-      audioVoices: { [$("audio-language").value]: $("audio-voice").value || null },
-    });
+    $("audio-voice").onchange = () => {
+      const setting = $("audio-engine").value === "edge" ? "edgeAudioVoices" : "audioVoices";
+      updateSettings({ [setting]: { [$("audio-language").value]: $("audio-voice").value || null } });
+    };
   }
   $("reveal-phrase").onclick = () => {
     const phrase = $("settings-phrase");

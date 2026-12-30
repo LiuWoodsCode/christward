@@ -21,7 +21,7 @@ from flask import (
     request,
 )
 
-from chapter_audio import chapter_audio, load_books, voice_catalog
+from chapter_audio import chapter_audio, edge_voice_options, load_books, voice_catalog
 from extra_guides import extra_sections
 from profiles import profiles
 
@@ -630,9 +630,12 @@ def chapter_count(key):
 
 @app.get("/api/audio/voices")
 def audio_voices():
-    # Retain the original function's behavior because its
-    # implementation and return type are not known here.
     return voice_catalog()
+
+
+@app.get("/api/audio/edge-voices")
+def audio_edge_voices():
+    return edge_voice_options()
 
 
 @app.get("/api/audio/<key>/<int:book>/<int:chapter>")

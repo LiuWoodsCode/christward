@@ -9,7 +9,7 @@ from pathlib import Path
 
 from flask import Blueprint, abort, current_app, request
 
-from chapter_audio import KOKORO_VOICES, VOICE_LOCALES
+from chapter_audio import KOKORO_VOICES, VOICE_LOCALES, valid_edge_voice
 from reading_stats import METRICS, apply_stats, clear_stats, initialize_stats
 
 profiles = Blueprint("profiles", __name__)
@@ -163,6 +163,17 @@ def apply_change(profile, change):
                         preferences.pop(language, None)
                     else:
                         preferences[language] = voice
+            elif name == "edgeAudioVoices" and isinstance(value, dict):
+                preferences = profile["settings"].setdefault(name, {})
+                for language, voice in value.items():
+                    if not re.fullmatch(r"[a-z]{2,8}", language):
+                        abort(400)
+                    if voice is None:
+                        preferences.pop(language, None)
+                    elif valid_edge_voice(language, voice):
+                        preferences[language] = voice
+                    else:
+                        abort(400)
             elif name == "audioEngine" and isinstance(value, str) and value in {"espeak", "kokoro", "edge"}:
                 profile["settings"][name] = value
             elif name == "tracking" and isinstance(value, dict) and value.keys() <= METRICS and all(

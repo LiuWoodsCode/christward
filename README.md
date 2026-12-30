@@ -50,4 +50,4 @@ The first play generates a chapter and stores a tagged MP3 under `instance/chapt
 
 If a chapter has not been generated yet, the server renders it in the background and the player checks until it is ready. This keeps long Kokoro renders from tying up a phone's audio request. The first Kokoro render on a CPU-only server can still take a few minutes; cached chapters start right away. eSpeak or Edge TTS can be selected for faster first playback.
 
-Under **Settings → Audiobook**, choose an engine and audio language. Kokoro voice preferences travel with the reading profile. The server shares cached recordings by translation, chapter, engine, voice, and model files, including when several profiles use the same configuration.
+Under **Settings → Audiobook**, choose an engine and audio language. Kokoro and Edge TTS voice preferences travel with the reading profile. The server shares cached recordings by translation, chapter, engine, voice, and model files, including when several profiles use the same configuration.

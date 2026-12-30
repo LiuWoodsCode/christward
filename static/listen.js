@@ -3,6 +3,7 @@ const listenButton = document.getElementById("listen-toggle");
 const listenStatus = document.getElementById("listen-status");
 let listenChapter;
 let loadedChapter;
+let loadedAudioRequest;
 let playRequested = false;
 let playbackCounted = false;
 let playbackEpoch;
@@ -56,18 +57,22 @@ function playListeningChapter(route) {
   if (!route) return;
   const translationLanguage = route.split("/")[1].split("_")[0];
   const engine = readingProfile.settings.audioEngine || "kokoro";
-  const voice = readingProfile.settings.audioVoices?.[translationLanguage];
+  const setting = engine === "edge" ? "edgeAudioVoices" : "audioVoices";
+  const voice = readingProfile.settings[setting]?.[translationLanguage];
   const params = new URLSearchParams({ engine });
-  if (engine === "kokoro" && voice) params.set("voice", voice);
+  if (engine !== "espeak" && voice) params.set("voice", voice);
   const url = `${route.replace("#read/", "/api/audio/")}?${params}`;
-  if (loadedChapter !== route || chapterPlayer.error) {
+  if (loadedChapter !== route || loadedAudioRequest !== url || chapterPlayer.error) {
     clearPendingAudio();
     chapterPlayer.pause();
     chapterPlayer.removeAttribute("src");
     chapterPlayer.load();
+    if (loadedChapter !== route || chapterPlayer.error) {
+      playbackCounted = false;
+      playbackEpoch = readingProfile.statsEpoch;
+    }
     loadedChapter = route;
-    playbackCounted = false;
-    playbackEpoch = readingProfile.statsEpoch;
+    loadedAudioRequest = url;
   }
   playRequested = true;
   listenStatus.textContent = chapterPlayer.hasAttribute("src") ? "" : "Preparing chapter audio…";

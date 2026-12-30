@@ -1,4 +1,4 @@
-const SHELL = "scripture-shell-v37";
+const SHELL = "scripture-shell-v38";
 const shellFiles = ["/", "/api/catalog", "/static/style.css", "/static/app.js", "/static/verse.js", "/static/listen.js", "/static/reading-time.js", "/static/calendar.js", "/static/profile.js", "/static/offline.js", "/api/topics", "/api/audio/voices",
   "/static/manifest.webmanifest", "/static/icon-192.png", "/static/icon-512.png",
   "/static/screenshots/desktop-dashboard.png", "/static/screenshots/mobile-reader.png", "/static/screenshots/mobile-guides.png"];
