@@ -168,10 +168,11 @@ function renderAudioVoiceSettings() {
   const languages = $("audio-language");
   const voices = $("audio-voice");
   if (!languages || !voices) return;
+  const engine = $("audio-engine")?.value || "kokoro";
 
   if (!languages.length) {
     const names = new Map(catalog.map(entry => [languageCode(entry.id), entry.language]));
-    const supported = Object.keys(audiobookVoices).sort((a, b) =>
+    const supported = [...names.keys()].sort((a, b) =>
       (names.get(a) || a).localeCompare(names.get(b) || b));
     for (const code of supported) option(languages, code, names.get(code) || code);
     const preferred = $("preferred-version").value;
@@ -183,9 +184,21 @@ function renderAudioVoiceSettings() {
 
   const available = audiobookVoices[languages.value];
   voices.replaceChildren();
-  languages.disabled = !available;
-  voices.disabled = !available;
-  if (!available) return;
+  languages.disabled = false;
+  $("audio-voice-label").hidden = engine !== "kokoro";
+  voices.disabled = engine !== "kokoro" || !available;
+  if (engine === "espeak") {
+    $("audio-voice-status").textContent = "eSpeak uses the voices installed on the server and works offline.";
+    return;
+  }
+  if (engine === "edge") {
+    $("audio-voice-status").textContent = "Edge TTS needs internet access and sends the chapter text to Microsoft's online speech service.";
+    return;
+  }
+  if (!available) {
+    $("audio-voice-status").textContent = "Kokoro does not have a voice for this language. Choose eSpeak or Edge TTS.";
+    return;
+  }
   const defaultVoice = available.choices.find(choice => choice.id === available.default);
   option(voices, "", `Default · ${defaultVoice.name}`);
   for (const voice of available.choices) {
@@ -209,6 +222,7 @@ function applyProfilePreferences() {
     input.value = readingProfile.settings.palette?.[input.name] || input.defaultValue;
   }
   theme.value = readingProfile.settings.theme || "system";
+  if ($("audio-engine")) $("audio-engine").value = readingProfile.settings.audioEngine || "kokoro";
   if (!theme.value) theme.value = "system";
   language.value = readingProfile.settings.language || "auto";
   if (!language.value) language.value = "auto";
@@ -570,6 +584,10 @@ function setupProfileControls() {
   language.onchange = () => updateSettings({ language: language.value, version: "" });
   $("preferred-version").onchange = () => updateSettings({ version: $("preferred-version").value });
   if ($("audio-language") && $("audio-voice")) {
+    $("audio-engine").onchange = () => {
+      updateSettings({ audioEngine: $("audio-engine").value });
+      renderAudioVoiceSettings();
+    };
     $("audio-language").onchange = renderAudioVoiceSettings;
     $("audio-voice").onchange = () => updateSettings({
       audioVoices: { [$("audio-language").value]: $("audio-voice").value || null },

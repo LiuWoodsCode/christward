@@ -6,20 +6,45 @@ from profiles import kjv_books
 # Each guide contains original practical advice and optional links for further reading.
 GUIDES = (
     ("How-tos", (
-        ("pray", "How to pray", "A simple way to begin talking with God.", (
-            ("Start honestly", "Find a moment you can give your attention to God. Begin in your own words. You can bring gratitude, confusion, grief, or silence."),
-            ("Make room for others", "Thank God for something specific, ask for what you need, and pray for someone else by name. If you have done wrong, name it and ask for forgiveness and help to change."),
-            ("Take one step", "End by naming one way you can act on what you prayed about. Keep the practice small enough to return to tomorrow."),
+        ("pray", "How to pray", "Learn how to speak with God through personal prayer.", (
+            ("Find a place to pray", "Find a quiet, comfortable place where you can focus on God. You can pray anywhere, including in your bedroom, outdoors, or while traveling. You do not need to be inside a church."),
+            ("Prepare yourself", "Sit, stand, kneel, or bow your head. You may close your eyes and fold your hands to help yourself concentrate, but neither is required. Take a moment to settle your thoughts."),
+            ("Begin your prayer", "Address God by saying something such as 'Dear God,' 'Heavenly Father,' or 'Lord Jesus.' You may speak aloud, whisper, or pray silently in your mind."),
+            ("Praise and thank God", "Acknowledge God's love, goodness, and mercy. Thank Him for specific blessings in your life, such as another day, food, friendship, or something that brought you happiness."),
+            ("Ask for forgiveness", "If you have sinned or caused harm, acknowledge what you have done. Ask God to forgive you and help you make better choices. Be sincere rather than simply repeating words."),
+            ("Share your needs and feelings", "Tell God what is happening in your life. Share your fears, hopes, questions, struggles, and desires. Ask for guidance, strength, comfort, or whatever you need. You do not need to hide your emotions from God."),
+            ("Pray for others", "Ask God to help, protect, comfort, or guide other people. You can pray for friends, family, strangers, people who are suffering, and even those with whom you disagree."),
+            ("Spend time in reflection", "Remain quiet for a moment. Reflect on your prayer, God's teachings, or a passage of Scripture. Do not feel pressured to hear a voice or experience a particular feeling."),
+            ("Close your prayer", "Many Christians conclude their prayers by saying 'In Jesus' name, Amen.' The word 'Amen' expresses agreement or affirmation. You may then open your eyes or return to your activities."),
+            ("Example prayer", "Dear Heavenly Father, thank You for Your love and for the blessings You have given me. Please forgive me for my sins and guide me toward what is right. Give me strength when I struggle, comfort those who are suffering, and help me show kindness to others. In Jesus' name, Amen."),
+            ("Make prayer a regular practice", "Try praying after waking up, before meals, before sleeping, or whenever you feel the need. There is no required length or number of daily prayers for Christians generally. Focus on sincerity rather than perfection."),
         ), ("mt:6:6", "mt:6:9", "fp:4:6")),
-        ("repent", "How to repent", "Turn back to God and take a concrete step toward change.", (
-            ("Name what happened", "Tell God plainly what you did and what it cost someone else. Ask for forgiveness and for the willingness to act differently."),
-            ("Make repair where you can", "If you caused harm, acknowledge it without asking the other person to comfort you. Return what you took, correct what you said, or make another appropriate repair. Respect their boundaries."),
-            ("Plan for the next choice", "Identify one situation where you tend to repeat the behavior. Change what you can about that situation and ask a trusted person to help you follow through."),
+        ("repent", "How to repent", "Seek God's forgiveness and sincerely turn away from sin.", (
+            ("Recognize the sin", "Reflect on your thoughts, words, and actions. Identify where you have acted against God's teachings, harmed another person, or failed to act with love and honesty."),
+            ("Approach God in prayer", "Find a comfortable place to pray. Address God and tell Him that you wish to confess your sins and seek His forgiveness."),
+            ("Confess what you have done", "Describe your wrongdoing honestly and specifically. Do not deliberately minimize it, blame others, or make excuses. Acknowledge your responsibility before God."),
+            ("Express sincere repentance", "Tell God that you are sorry for what you have done and that you wish to turn away from the behavior. Repentance involves a sincere desire to change, not merely a fear of consequences."),
+            ("Ask for forgiveness", "Ask God to forgive your sins through Jesus Christ. Ask for the wisdom, strength, and patience needed to avoid repeating them."),
+            ("Make amends", "If your actions harmed another person, make an appropriate effort to repair the harm. Apologize sincerely, return what you took, correct false statements, or otherwise take responsibility. Respect the person's safety and boundaries."),
+            ("Turn away from the behavior", "Identify what led you to sin and consider how you can respond differently in the future. Change harmful habits, avoid unnecessary temptation, and seek support when needed."),
+            ("Receive God's forgiveness", "Trust in God's mercy and His promise of forgiveness. You do not need to punish yourself or repeatedly confess the same wrongdoing merely because you continue to feel guilty."),
+            ("Consider confession through your church", "Some Christian traditions, particularly Catholicism and Orthodoxy, practice sacramental confession with a priest. Follow the teachings of your denomination if applicable, and seek guidance from a trusted religious leader when needed."),
+            ("Example prayer of repentance", "Heavenly Father, I acknowledge that I have sinned. I am sorry for what I have done and for any harm I have caused. Please forgive me through Jesus Christ. Help me turn away from sin, repair the harm I have caused, and live according to Your teachings. Thank You for Your mercy and love. In Jesus' name, Amen."),
+            ("Continue growing", "Repentance is an ongoing part of Christian life. If you make another mistake, return to God sincerely and continue working toward change. Spiritual growth does not require immediate perfection."),
         ), ("1jo:1:9", "lc:19:8", "pv:28:13")),
-        ("worship", "How to worship", "Give God your attention in gathered worship and ordinary life.", (
-            ("Begin with gratitude", "Name something about God's character you want to remember. Thank God in prayer, sing if you want to, or spend a few minutes reflecting on a passage."),
-            ("Worship with others", "Join a church service if you can. Listen, pray with the congregation, and take part in ways that fit your church tradition."),
-            ("Carry it into the day", "Choose one ordinary act of service and offer it to God. Treat someone with patience, help with a task, or set aside time to check on a neighbor."),
+        ("worship", "How to worship", "Honor God through prayer, praise, Scripture, music, and everyday life.", (
+            ("Prepare a place for worship", "Choose a place where you can dedicate your attention to God. This may be a church, your bedroom, or another comfortable location. A Bible, cross, or worship music may help you focus, but these are not required."),
+            ("Begin with prayer", "Address God and tell Him that you wish to spend time honoring Him. Ask for guidance and help in focusing your thoughts on His presence and teachings."),
+            ("Praise God", "Speak or sing words that acknowledge God's goodness, holiness, mercy, and love. You can use your own words, read a Psalm aloud, or sing a Christian hymn."),
+            ("Sing worship music", "Choose a hymn or Christian worship song and sing along, listen quietly, or play an instrument. Focus on the meaning of the words rather than the quality of your singing. Musical ability is not a requirement for worship."),
+            ("Read Scripture", "Open a Bible and select a passage to read. The Psalms are particularly suitable for worship. Read slowly and reflect on what the passage teaches about God and your relationship with Him."),
+            ("Express gratitude", "Thank God for His love, mercy, creation, and the blessings in your life. You may express gratitude through spoken prayer, writing, music, or artwork."),
+            ("Use physical expressions if desired", "You may stand, kneel, bow your head, raise your hands, or make the sign of the cross according to your beliefs and church tradition. These gestures can express reverence, but their use varies among Christian denominations."),
+            ("Spend time in quiet reflection", "Set aside a few moments without music or speaking. Reflect on God's character, the Scripture you have read, and how you can apply His teachings to your life."),
+            ("Conclude with prayer", "Thank God for the opportunity to worship Him. Ask for help carrying His teachings into your everyday life. You may conclude by saying 'In Jesus' name, Amen.'"),
+            ("Participate in church services", "If you are able, attend a church service where you can worship alongside other Christians. Participate in prayers, hymns, Scripture readings, and sermons. Follow your church's teachings concerning Communion and other sacraments."),
+            ("Worship through everyday actions", "Worship is not limited to religious services. Honor God through kindness, honesty, generosity, creativity, compassion, and service to others. You can dedicate ordinary activities to God by performing them with love and integrity."),
+            ("Example prayer of worship", "Heavenly Father, I praise You for Your goodness, mercy, and everlasting love. Thank You for the beauty of Your creation and for the gift of Jesus Christ. May my thoughts, words, and actions honor You. Help me live according to Your teachings and share Your love with others. In Jesus' name, Amen."),
         ), ("jo:4:23", "rm:12:1", "cl:3:16")),
     )),
     ("Things to say", (

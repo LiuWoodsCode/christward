@@ -1,14 +1,22 @@
+import asyncio
 import fcntl
 import json
+import logging
 import shutil
 import subprocess
-import textwrap
+import threading
 import wave
+from concurrent.futures import Future, ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from flask import abort, current_app, send_file
+
+logger = logging.getLogger(__name__)
+AUDIO_EXECUTOR = ThreadPoolExecutor(max_workers=1, thread_name_prefix="audiobible")
+AUDIO_JOBS: dict[Path, Future] = {}
+AUDIO_JOBS_LOCK = threading.Lock()
 
 
 KOKORO_VOICES = {
@@ -96,37 +104,54 @@ def load_kokoro(model, voices, signature):
     return Kokoro(str(model), str(voices))
 
 
-def kokoro_chunks(paragraphs, limit):
-    chunk = ""
-    for paragraph in paragraphs:
-        for part in textwrap.wrap(paragraph, width=limit, break_on_hyphens=False):
-            if chunk and len(chunk) + len(part) + 1 > limit:
-                yield chunk
-                chunk = ""
-            chunk = f"{chunk} {part}" if chunk else part
-    if chunk:
-        yield chunk
-
-
-def synthesize_kokoro(wav, paragraphs, language, locale, voice, model, voices, signature):
+def synthesize_kokoro(wav, paragraphs, locale, voice, model, voices, signature):
     kokoro = load_kokoro(model, voices, signature)
-    # Keep sentences comfortably below the model's phoneme limit.
-    limit = 80 if language in {"ja", "zh"} else 220
+    # Kokoro already splits long input at its phoneme limit. Passing the
+    # chapter in one call avoids repeatedly tokenizing it in tiny text chunks.
+    samples, sample_rate = kokoro.create("\n\n".join(paragraphs), voice=voice, speed=1.0, lang=locale)
+    if sample_rate <= 0 or not len(samples):
+        raise ValueError("Kokoro returned invalid chapter audio")
     with wave.open(str(wav), "wb") as output:
         output.setnchannels(1)
         output.setsampwidth(2)
-        rate = None
-        for chunk in kokoro_chunks(paragraphs, limit):
-            samples, sample_rate = kokoro.create(chunk, voice=voice, speed=1.0, lang=locale)
-            if rate is None:
-                rate = sample_rate
-                output.setframerate(rate)
-            if sample_rate != rate or not len(samples):
-                raise ValueError("Kokoro returned invalid chapter audio")
-            output.writeframes((samples.clip(-1, 1) * 32767).astype("<i2").tobytes())
+        output.setframerate(sample_rate)
+        output.writeframes((samples.clip(-1, 1) * 32767).astype("<i2").tobytes())
 
 
-def generate_audio(destination, book, chapter, edition, language, kokoro_assets):
+@lru_cache(maxsize=1)
+def edge_voice_catalog():
+    try:
+        import edge_tts
+    except ImportError:
+        abort(503, "Install the edge-tts requirement in the Python environment running Flask.")
+    return asyncio.run(edge_tts.list_voices())
+
+
+def edge_voice_for_language(language):
+    aliases = {"grc": "el", "nb": "no", "pt": "pt", "zh": "zh"}
+    code = aliases.get(language, language).lower()
+    voices = [voice for voice in edge_voice_catalog() if voice.get("Locale", "").lower().startswith(code + "-")]
+    if not voices:
+        abort(422, "Edge TTS has no voice for this translation's language.")
+    preferred = {
+        "en": "en-US-AriaNeural", "es": "es-ES-ElviraNeural", "fr": "fr-FR-DeniseNeural",
+        "hi": "hi-IN-SwaraNeural", "it": "it-IT-ElsaNeural", "ja": "ja-JP-NanamiNeural",
+        "pt": "pt-BR-FranciscaNeural", "zh": "zh-CN-XiaoxiaoNeural",
+    }.get(code)
+    return next((voice["ShortName"] for voice in voices if voice.get("ShortName") == preferred),
+                sorted(voices, key=lambda voice: voice.get("ShortName", ""))[0]["ShortName"])
+
+
+def synthesize_edge(mp3, paragraphs, language):
+    try:
+        import edge_tts
+    except ImportError:
+        abort(503, "Install the edge-tts requirement in the Python environment running Flask.")
+    voice = edge_voice_for_language(language)
+    asyncio.run(edge_tts.Communicate("\n\n".join(paragraphs), voice).save(str(mp3)))
+
+
+def generate_audio(destination, book, chapter, edition, language, engine, kokoro_assets):
     encoder = shutil.which("ffmpeg")
     if not encoder:
         abort(503, "Install FFmpeg to generate chapter audio.")
@@ -137,28 +162,44 @@ def generate_audio(destination, book, chapter, edition, language, kokoro_assets)
     with TemporaryDirectory(dir=destination.parent) as directory:
         wav = Path(directory) / "chapter.wav"
         mp3 = wav.with_suffix(".mp3")
-        if kokoro_assets:
-            synthesize_kokoro(wav, paragraphs, language, *kokoro_assets)
-        else:
+        if engine == "kokoro":
+            synthesize_kokoro(wav, paragraphs, *kokoro_assets)
+            source_audio = wav
+        elif engine == "espeak":
             synthesize_espeak(wav, paragraphs, language)
+            source_audio = wav
+        else:
+            synthesize_edge(mp3, paragraphs, language)
+            source_audio = mp3
         metadata = {
             "title": title,
             "album": f"{book['name']} · {edition}",
             "artist": edition,
             "track": f"{chapter}/{len(book['chapters'])}",
             "genre": "Speech",
-            "comment": "Narrated by Kokoro" if kokoro_assets else "Narrated by eSpeak",
+            "comment": {"kokoro": "Narrated by Kokoro", "espeak": "Narrated by eSpeak",
+                        "edge-tts": "Narrated by Edge TTS"}[engine],
         }
         tags = [arg for key, value in metadata.items() for arg in ("-metadata", f"{key}={value}")]
+        codec = ["-codec:a", "copy"] if engine == "edge-tts" else ["-codec:a", "libmp3lame", "-b:a", "48k"]
         subprocess.run(
-            [encoder, "-nostdin", "-loglevel", "error", "-i", str(wav), "-codec:a", "libmp3lame",
-             "-b:a", "48k", "-id3v2_version", "3", *tags, str(mp3)],
+            [encoder, "-nostdin", "-loglevel", "error", "-i", str(source_audio),
+             *codec, "-id3v2_version", "3", *tags, str(mp3)],
             check=True, timeout=90, stderr=subprocess.PIPE,
         )
         mp3.replace(destination)
 
 
-def chapter_audio(source, edition, book_number, chapter, requested_voice=None):
+def _generate_under_lock(app, destination, book, chapter, edition, language, engine, kokoro_assets):
+    with app.app_context():
+        lock_path = Path(current_app.config["CHAPTER_AUDIO_DIR"]) / ".generation.lock"
+        with lock_path.open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if not destination.is_file():
+                generate_audio(destination, book, chapter, edition, language, engine, kokoro_assets)
+
+
+def chapter_audio(source, edition, book_number, chapter, requested_voice=None, requested_engine="kokoro"):
     modified = source.stat().st_mtime_ns
     books = load_books(source, modified)
     if not 1 <= book_number <= len(books):
@@ -169,10 +210,14 @@ def chapter_audio(source, edition, book_number, chapter, requested_voice=None):
 
     root = Path(current_app.config["CHAPTER_AUDIO_DIR"])
     language = source.stem.split("_")[0]
+    engine_aliases = {"espeak": "espeak", "kokoro": "kokoro", "edge": "edge-tts", "edge-tts": "edge-tts"}
+    engine = engine_aliases.get(requested_engine)
+    if engine is None:
+        abort(400, "Choose eSpeak, Kokoro, or Edge TTS.")
     kokoro_assets = None
-    if requested_voice is not None and requested_voice not in VOICE_LOCALES.get(language, {}):
+    if engine == "kokoro" and requested_voice is not None and requested_voice not in VOICE_LOCALES.get(language, {}):
         abort(400, "That voice does not support this translation's language.")
-    if language in KOKORO_VOICES:
+    if engine == "kokoro" and language in KOKORO_VOICES:
         locale, voice = KOKORO_VOICES[language]
         if requested_voice is not None:
             voice = requested_voice
@@ -184,17 +229,39 @@ def chapter_audio(source, edition, book_number, chapter, requested_voice=None):
         signature = f"{model.stat().st_mtime_ns}-{voices.stat().st_mtime_ns}"
         kokoro_assets = (locale, voice, model, voices, signature)
         root = root / "kokoro-v1" / voice / signature
+    elif engine == "espeak":
+        root = root / "espeak-v1" / language
+    else:
+        root = root / "edge-tts-v1" / language
     destination = root / source.stem / f"{book_number}-{chapter}-{modified}.mp3"
     if not destination.is_file():
         destination.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            with (Path(current_app.config["CHAPTER_AUDIO_DIR"]) / ".generation.lock").open("a") as lock:
-                fcntl.flock(lock, fcntl.LOCK_EX)
-                if not destination.is_file():
-                    generate_audio(destination, book, chapter, edition, language, kokoro_assets)
-        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
-            current_app.logger.exception("Chapter audio generation failed")
-            abort(503, "Chapter audio could not be generated.")
+        with AUDIO_JOBS_LOCK:
+            future = AUDIO_JOBS.get(destination)
+            if future and future.done():
+                AUDIO_JOBS.pop(destination, None)
+                try:
+                    future.result()
+                except Exception as error:
+                    logger.error(
+                        "Chapter audio generation failed",
+                        exc_info=(type(error), error, error.__traceback__),
+                    )
+                    abort(503, "Chapter audio could not be generated.")
+                if destination.is_file():
+                    return send_file(
+                        destination, mimetype="audio/mpeg", conditional=True,
+                        download_name=f"{book['name']} {chapter}.mp3",
+                    )
+                future = None
+            if future is None:
+                app = current_app._get_current_object()
+                AUDIO_JOBS[destination] = AUDIO_EXECUTOR.submit(
+                    _generate_under_lock, app, destination, book, chapter, edition, language, engine, kokoro_assets
+                )
+        return {"status": "generating", "engine": engine}, 202, {
+            "Retry-After": "2", "Cache-Control": "no-store"
+        }
     return send_file(
         destination, mimetype="audio/mpeg", conditional=True,
         download_name=f"{book['name']} {chapter}.mp3",

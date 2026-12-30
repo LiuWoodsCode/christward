@@ -34,7 +34,7 @@ New and replacement passphrases use a screened version of the [Electronic Fronti
 
 ## Chapter audio
 
-The audiobook uses Kokoro for English, Spanish, French, Hindi, Italian, Japanese, Brazilian Portuguese, and Mandarin. For other languages, it uses an installed eSpeak voice when available. Install FFmpeg and set up the local Kokoro runtime in the same Python environment as Flask.
+In Settings, choose Kokoro, eSpeak, or Edge TTS. Kokoro runs locally and makes natural voices for English, Spanish, French, Hindi, Italian, Japanese, Brazilian Portuguese, and Mandarin. eSpeak is a fast, offline option that uses voices installed on the server. Edge TTS makes natural speech online and sends chapter text to Microsoft's speech service. Install FFmpeg and the Edge TTS package in the Flask environment; install the Kokoro runtime and model files to enable Kokoro.
 
 ```sh
 python3 -m pip install -r requirements-kokoro.txt
@@ -48,4 +48,6 @@ See the [Kokoro ONNX setup instructions](https://github.com/thewh1teagle/kokoro-
 
 The first play generates a chapter and stores a tagged MP3 under `instance/chapter-audio/`. Kokoro files use a separate cache from eSpeak files. The player requests the next chapter when the current one ends, generating it if needed.
 
-Under **Settings → Audiobook voice**, choose a Kokoro voice for an audio language or select **Default** to reset it. Voice preferences travel with the reading profile. The server shares each cached recording by translation, chapter, voice, and model files, including when several profiles select the same voice.
+If a chapter has not been generated yet, the server renders it in the background and the player checks until it is ready. This keeps long Kokoro renders from tying up a phone's audio request. The first Kokoro render on a CPU-only server can still take a few minutes; cached chapters start right away. eSpeak or Edge TTS can be selected for faster first playback.
+
+Under **Settings → Audiobook**, choose an engine and audio language. Kokoro voice preferences travel with the reading profile. The server shares cached recordings by translation, chapter, engine, voice, and model files, including when several profiles use the same configuration.

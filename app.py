@@ -107,6 +107,7 @@ def audio(key, book, chapter):
         book,
         chapter,
         request.args.get("voice"),
+        request.args.get("engine", "kokoro"),
     )
 
 

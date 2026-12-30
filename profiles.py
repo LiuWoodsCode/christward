@@ -163,6 +163,8 @@ def apply_change(profile, change):
                         preferences.pop(language, None)
                     else:
                         preferences[language] = voice
+            elif name == "audioEngine" and isinstance(value, str) and value in {"espeak", "kokoro", "edge"}:
+                profile["settings"][name] = value
             elif name == "tracking" and isinstance(value, dict) and value.keys() <= METRICS and all(
                 isinstance(enabled, bool) for enabled in value.values()
             ):

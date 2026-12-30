@@ -158,12 +158,17 @@
           <label>Language <select id="language"></select></label>
           <label>Preferred version <select id="preferred-version"></select></label>
           <fieldset id="audio-voice-settings">
-            <legend>Audiobook voice</legend>
+            <legend>Audiobook</legend>
             <div class="audio-voice-fields">
+              <label>Speech engine <select id="audio-engine">
+                <option value="kokoro">Kokoro · natural</option>
+                <option value="espeak">eSpeak · fast, offline</option>
+                <option value="edge">Edge TTS · natural, online</option>
+              </select></label>
               <label>Audio language <select id="audio-language"></select></label>
-              <label>Voice <select id="audio-voice"></select></label>
+              <label id="audio-voice-label">Voice <select id="audio-voice"></select></label>
             </div>
-            <p id="audio-voice-status">Loading voices…</p>
+            <p id="audio-voice-status">Kokoro voices are loading…</p>
           </fieldset>
           <fieldset id="offline-settings">
             <legend>Offline storage</legend>

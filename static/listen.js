@@ -6,6 +6,15 @@ let loadedChapter;
 let playRequested = false;
 let playbackCounted = false;
 let playbackEpoch;
+let audioLoadController;
+let chapterAudioUrl;
+
+function clearPendingAudio() {
+  audioLoadController?.abort();
+  audioLoadController = undefined;
+  if (chapterAudioUrl) URL.revokeObjectURL(chapterAudioUrl);
+  chapterAudioUrl = undefined;
+}
 
 function listeningRoute(hash) {
   return /^#read\/([\w-]+)\/(\d+)\/(\d+)/.exec(hash)?.[0];
@@ -18,6 +27,7 @@ function updateListenButton() {
 
 function stopListeningUnless(route) {
   if (!chapterPlayer || route === loadedChapter) return;
+  clearPendingAudio();
   playRequested = false;
   loadedChapter = undefined;
   chapterPlayer.pause();
@@ -45,28 +55,79 @@ function selectListeningChapter(chapter) {
 function playListeningChapter(route) {
   if (!route) return;
   const translationLanguage = route.split("/")[1].split("_")[0];
+  const engine = readingProfile.settings.audioEngine || "kokoro";
   const voice = readingProfile.settings.audioVoices?.[translationLanguage];
-  const url = route.replace("#read/", "/api/audio/") + (voice ? `?voice=${encodeURIComponent(voice)}` : "");
-  if (chapterPlayer.getAttribute("src") !== url || chapterPlayer.error) {
+  const params = new URLSearchParams({ engine });
+  if (engine === "kokoro" && voice) params.set("voice", voice);
+  const url = `${route.replace("#read/", "/api/audio/")}?${params}`;
+  if (loadedChapter !== route || chapterPlayer.error) {
+    clearPendingAudio();
+    chapterPlayer.pause();
+    chapterPlayer.removeAttribute("src");
+    chapterPlayer.load();
     loadedChapter = route;
     playbackCounted = false;
     playbackEpoch = readingProfile.statsEpoch;
-    chapterPlayer.src = url;
   }
   playRequested = true;
-  listenStatus.textContent = "Loading chapter audio…";
+  listenStatus.textContent = chapterPlayer.hasAttribute("src") ? "" : "Preparing chapter audio…";
   updateListenButton();
-  chapterPlayer.play().catch(error => {
-    if (loadedChapter !== route || error.name === "AbortError") return;
-    playRequested = false;
-    updateListenButton();
-    listenStatus.textContent = error.name === "NotAllowedError"
-      ? "Tap Play to continue listening." : "Could not play this chapter. Check your connection or try again.";
-  });
+  if (chapterPlayer.hasAttribute("src")) {
+    chapterPlayer.play().catch(error => {
+      if (loadedChapter !== route || error.name === "AbortError") return;
+      playRequested = false;
+      updateListenButton();
+      listenStatus.textContent = error.name === "NotAllowedError"
+        ? "Tap Play to continue listening." : "Could not play this chapter. Check your connection or try again.";
+    });
+    return;
+  }
+  if (audioLoadController) return;
+  const controller = new AbortController();
+  audioLoadController = controller;
+  void (async () => {
+    let waitedForAudio = false;
+    try {
+      while (!controller.signal.aborted && loadedChapter === route && playRequested) {
+        const response = await fetch(url, { signal: controller.signal });
+        if (response.status === 202) {
+          waitedForAudio = true;
+          const retrySeconds = Number(response.headers.get("Retry-After")) || 2;
+          listenStatus.textContent = `Preparing chapter audio with ${engine === "edge" ? "Edge TTS" : engine === "espeak" ? "eSpeak" : "Kokoro"}…`;
+          await new Promise(resolve => setTimeout(resolve, retrySeconds * 1000));
+          continue;
+        }
+        if (!response.ok) throw new Error(`Audio request failed (${response.status})`);
+        const audio = await response.blob();
+        if (controller.signal.aborted || loadedChapter !== route || !playRequested) return;
+        chapterAudioUrl = URL.createObjectURL(audio);
+        chapterPlayer.src = chapterAudioUrl;
+        if (waitedForAudio) {
+          playRequested = false;
+          listenStatus.textContent = "Audio is ready. Tap Play to start.";
+          updateListenButton();
+          return;
+        }
+        listenStatus.textContent = "";
+        await chapterPlayer.play();
+        return;
+      }
+    } catch (error) {
+      if (loadedChapter !== route || error.name === "AbortError") return;
+      playRequested = false;
+      updateListenButton();
+      listenStatus.textContent = error.name === "NotAllowedError"
+        ? "Tap Play to continue listening." : "Could not prepare this chapter. Check your connection or try another speech engine.";
+    } finally {
+      if (audioLoadController === controller) audioLoadController = undefined;
+    }
+  })();
 }
 
 function pauseListening() {
   playRequested = false;
+  audioLoadController?.abort();
+  audioLoadController = undefined;
   chapterPlayer.pause();
   listenStatus.textContent = "";
   updateListenButton();
