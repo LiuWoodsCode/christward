@@ -77,6 +77,431 @@ GUIDES = (
             ("Explain what you believe", "Christians believe Jesus died and rose again, and that through him God offers forgiveness and new life. Share what that means to you in plain language."),
             ("Leave room for questions", "Listen to their response. If you’re unsure about something, say so. If they’re interested, offer to read a Gospel together or invite them to church."),
         ), ("1pe:3:15", "1co:15:3", "cl:4:5")),
+                ("faith-through-work", "How to spread Christianity through your work and hobbies",
+         "Discover how to glorify God, proclaim the Gospel, and lead people toward Jesus Christ through your talents, profession, interests, and everyday activities, even when it seems impossible.", (
+            ("God can use what you already do",
+             "You do not need to become a pastor, missionary, theologian, or full-time Christian content creator to spread Christianity. God can use your existing abilities, interests, and opportunities to introduce others to Jesus Christ.<br><br>"
+             "Whether you write software, draw fictional characters, repair computers, compose music, design clothing, play video games, or work an ordinary job, your abilities can become instruments for sharing the Gospel.<br><br>"
+             "<strong>Do not assume that your interests are too ordinary, unusual, technical, or unrelated to Christianity for God to use them.</strong> Ask Him to show you how your abilities can serve His kingdom."),
+
+            ("Understand what you are sharing",
+             "The central message of Christianity is the Gospel of Jesus Christ. Humanity has sinned, but God loves us and offers forgiveness and salvation through Jesus, who died for our sins and rose again. Through faith in Him, we can receive forgiveness and new life.<br><br>"
+             "Kindness, generosity, and compassion demonstrate Christian teachings, but people may not recognize their connection to Jesus unless you communicate it. Where appropriate, identify Christ as the source of your hope and explain why you follow Him.<br><br>"
+             "<em>Jesus Christ is not merely an inspiration for Christian work. He is at the heart of the message Christians are called to share.</em>"),
+
+            ("Dedicate your abilities to God",
+             "Before beginning a project, pray and ask God to guide your creativity, decisions, and intentions. Ask Him to help you create something that honors Him and encourages others to seek Jesus.<br><br>"
+             "You can dedicate a drawing, program, song, story, business, or entire creative practice to God. This does not require a public ceremony. You can simply tell Him in prayer that you wish to use your abilities for His glory.<br><br>"
+             "Consider keeping a personal reminder near your workspace, such as Colossians 3:23 or the words <em>For the glory of God.</em>"),
+
+            ("Find opportunities within your existing interests",
+             "Think about what you already create, what communities you participate in, and what people encounter through your work. Consider where you could naturally introduce Scripture, Christian symbolism, a testimony, or an invitation to learn about Jesus.<br><br>"
+             "An artist might create a Christian illustration. A programmer might build a Bible application. A musician might compose a song about salvation. A gamer might organize a voluntary Christian gaming community.<br><br>"
+             "You do not have to abandon your interests to serve God. Your familiarity with a particular subject or community may help you communicate Christianity in a way that others can understand."),
+
+            ("If you are an artist or illustrator",
+             "Use your artwork to communicate the love, mercy, holiness, and saving power of Jesus Christ. Illustrate biblical events, create visual interpretations of Scripture, or depict the hope and transformation that come through faith.<br><br>"
+             "<strong>Explicit Christian artwork:</strong> Draw Jesus welcoming someone who feels rejected, illustrate the empty tomb, create a depiction of the Good Shepherd, or make an illustration centered on John 3:16.<br><br>"
+             "<strong>Character artwork:</strong> Draw your original characters wearing crosses, reading Scripture, praying, attending church, or expressing their faith through clothing and accessories.<br><br>"
+             "<strong>Everyday artwork:</strong> Create drawings featuring messages such as <em>Jesus loves you</em>, <em>Saved by grace</em>, or <em>There is hope in Christ.</em> Share them as wallpapers, prints, stickers, or social media posts.<br><br>"
+             "You can also explain the Christian inspiration behind your artwork in its description and provide a Scripture reference for viewers who want to explore the message."),
+
+            ("If you draw fan art or create original characters",
+             "Your interest in fictional worlds and characters can coexist with your Christian faith. Create original characters whose relationship with Jesus influences their decisions, relationships, and personal growth.<br><br>"
+             "Draw characters praying during difficult moments, wearing Christian accessories, sharing Scripture, or learning about forgiveness and grace. You could create an alternate-universe story in which a character explores Christianity or discovers hope through faith.<br><br>"
+             "When creating fan art, distinguish your own interpretation from the original creator's canon. You can express your beliefs through your interpretation without claiming that the original work endorses Christianity.<br><br>"
+             "Consider creating a Christian original character who expresses faith through a distinctive visual style, rather than assuming Christian characters must all look or behave alike."),
+
+            ("If you enjoy graffiti, lettering, or street art",
+             "Create bold, expressive artwork proclaiming Jesus Christ. Christian art does not need to follow traditional church aesthetics. Graffiti lettering, neon colors, streetwear imagery, and experimental typography can communicate the Gospel in distinctive ways.<br><br>"
+             "Design pieces featuring <em>Jesus Saves</em>, <em>Christ Is King</em>, <em>God Is Love</em>, <em>He Is Risen</em>, or a short Scripture passage. Create Christian sticker designs, sketchbook pieces, digital murals, or artwork for authorized public spaces.<br><br>"
+             "You could develop a recognizable Christian street-art style that combines biblical messages with your own artistic identity.<br><br>"
+             "Use property you own or surfaces where you have permission to create. Sharing the Gospel does not require damaging someone else's property."),
+
+            ("If you are a graphic designer",
+             "Use typography, composition, color, and visual communication to make Christian messages accessible and memorable. Create designs that encourage people to pray, read Scripture, and learn about Jesus Christ.<br><br>"
+             "Design Gospel-centered posters, Christian wallpapers, church branding, Bible verse cards, evangelism leaflets, social media graphics, clothing designs, and printable prayer guides.<br><br>"
+             "Experiment with contemporary styles such as cyberpunk, vaporwave, minimalism, pixel art, streetwear, retro computing, or futuristic interfaces. Christianity is not restricted to a particular visual aesthetic.<br><br>"
+             "Consider publishing a collection of freely reusable Christian graphics so that other believers can share the Gospel through their own projects."),
+
+            ("If you are a writer or author",
+             "Use written language to communicate the Gospel clearly, thoughtfully, and sincerely. Write devotionals, Christian essays, testimonies, prayer collections, apologetics articles, or accessible explanations of biblical teachings.<br><br>"
+             "Write fiction that explores forgiveness, sacrifice, repentance, redemption, and the hope found in Christ. You can include Christian characters whose faith is an important and believable part of their lives.<br><br>"
+             "Consider writing a story about someone discovering Christianity, returning to God after losing faith, or learning to trust Jesus during hardship.<br><br>"
+             "You can also dedicate a book to God, include an appropriate Scripture quotation in its opening pages, or explain your Christian inspiration in an author's note."),
+
+            ("If you are a poet or lyricist",
+             "Write poetry that expresses your relationship with Jesus, your gratitude for salvation, your struggles with faith, or your trust in God's mercy.<br><br>"
+             "Explore subjects such as the crucifixion, resurrection, forgiveness, prayer, spiritual renewal, and the beauty of God's creation. You can write joyful praise, honest lament, or reflections on difficult experiences.<br><br>"
+             "Publish your poetry as text, spoken-word recordings, illustrated pieces, or small printable collections. Consider pairing each poem with a relevant Bible passage so readers can explore its Christian foundation."),
+
+            ("If you are a programmer or software developer",
+             "Programming provides many opportunities to spread Christianity. Software can make Scripture, prayer, Christian education, and Gospel-centered resources available to people around the world.<br><br>"
+             "<strong>Build Christian applications:</strong> Create Bible readers, verse search engines, prayer journals, Scripture memorization tools, devotional applications, Bible study software, or interactive introductions to Christianity.<br><br>"
+             "<strong>Develop Christian infrastructure:</strong> Build Scripture APIs, searchable Bible databases, church management tools, accessible religious websites, or open-source libraries that help other developers create Christian software.<br><br>"
+             "<strong>Express your faith in personal projects:</strong> Include a Bible verse in your README, add a Christian dedication to your documentation, display an optional Gospel link in an About screen, or explain how your faith motivates your work.<br><br>"
+             "<strong>Example dedication:</strong> <em>This project is dedicated to the glory of God. Jesus Christ is my Lord and Savior. If you would like to learn about the hope found in Him, consider reading the Gospel of John.</em><br><br>"
+             "Keep Christian expression transparent and appropriate to the project. Do not secretly modify another person's software or make unrelated functionality depend on religious participation."),
+
+            ("If you develop command-line tools or operating systems",
+             "Even highly technical software can provide opportunities for Christian expression. You might assume that a command-line utility, operating system, file manager, or system administration tool has nothing to do with Christianity, but personal projects can reflect their creator's faith.<br><br>"
+             "Create an optional daily Scripture command, a terminal-based Bible reader, a Christian shell theme, or a desktop widget displaying Bible verses. Include a Christian dedication in your project's documentation or an optional message in its About information.<br><br>"
+             "A personal operating system distribution could offer Christian wallpapers, a Bible application, or an optional devotional utility. A shell profile could display an encouraging Scripture passage when you begin your day.<br><br>"
+             "For example, a command named <strong>Get-DailyVerse</strong> could retrieve a Scripture passage, while a command named <strong>Get-Gospel</strong> could display a short explanation of salvation through Jesus Christ.<br><br>"
+             "Give users control over religious features, particularly when your software serves a general audience."),
+
+            ("If you contribute to open-source software",
+             "Open-source development allows you to serve others through freely available tools and shared knowledge. You can dedicate your own repositories to God, publish Christian software under an open-source license, or collaborate with developers building resources for churches and ministries.<br><br>"
+             "Consider creating a collection of Christian software projects, contributing accessibility improvements to Bible applications, or developing tools that help distribute Scripture in different languages.<br><br>"
+             "Your personal developer profile can include a statement such as <em>Creating software for the glory of God</em>, accompanied by a link to a Christian resource.<br><br>"
+             "When contributing to someone else's repository, respect its purpose, contribution guidelines, and maintainers. Your honesty, patience, generosity, and willingness to help can also demonstrate the character of Christ."),
+
+            ("If you work in information technology or system administration",
+             "Use your technical knowledge to support churches, Christian organizations, missionaries, and individuals who need help accessing Christian resources.<br><br>"
+             "Volunteer to maintain a church website, configure livestreaming equipment, secure a ministry's network, set up reliable backups, or help someone install a Bible application.<br><br>"
+             "You could host an online Bible library, operate a Christian community server, create a self-hosted devotional service, or publish technical tutorials that help churches manage their own infrastructure.<br><br>"
+             "If you maintain personal servers or a home lab, consider dedicating part of that infrastructure to making the Gospel more accessible. Even a small server can host resources that introduce someone to Jesus."),
+
+            ("If you work in cybersecurity",
+             "Use your understanding of security to protect people and organizations from harm. Churches and Christian charities often need help securing their websites, accounts, networks, and sensitive information.<br><br>"
+             "Develop educational resources for Christian organizations, volunteer to review their security practices with permission, or create tools that help ministries protect the people they serve.<br><br>"
+             "In your personal technical writing, you may explain how your Christian faith motivates honesty, responsible disclosure, and concern for others.<br><br>"
+             "Let your commitment to Jesus be reflected in how you handle access, vulnerability research, confidentiality, and the trust people place in you."),
+
+            ("If you are a web developer or webmaster",
+             "Create websites that introduce people to Christianity, explain the Gospel, provide access to Scripture, or answer common questions about following Jesus.<br><br>"
+             "Build a website with sections such as <em>Who is Jesus?</em>, <em>What is the Gospel?</em>, <em>How do I pray?</em>, and <em>Where should I begin reading the Bible?</em><br><br>"
+             "On your personal website, you could include a faith page, a Christian statement in your biography, a Scripture quotation in the footer, or an optional link inviting visitors to explore Christianity.<br><br>"
+             "Make Christian websites accessible, mobile-friendly, easy to navigate, and welcoming to people who have never attended church. A well-designed introduction to Jesus can help someone who is curious but unsure where to begin."),
+
+            ("If you work with artificial intelligence",
+             "Use artificial intelligence responsibly to help people explore Christianity, access Scripture, and understand Christian teachings.<br><br>"
+             "You could develop a Bible search assistant, a Scripture reference tool, a Christian educational chatbot, or an application that helps users organize their Bible study notes.<br><br>"
+             "Use AI to assist with translating Christian educational material, creating accessible explanations, generating design concepts, or organizing large collections of religious resources.<br><br>"
+             "Verify Scripture quotations and theological claims against reliable sources. Do not present generated statements as direct messages from God or treat an AI system as a replacement for Scripture, prayer, or trustworthy spiritual guidance."),
+
+            ("If you are a game developer",
+             "Video games can communicate Christian teachings through storytelling, exploration, dialogue, music, and meaningful choices. You can create experiences that introduce players to the Gospel or encourage them to reflect on faith.<br><br>"
+             "Develop a game inspired by biblical events, an interactive journey through the life of Jesus, or a narrative about someone discovering God's grace.<br><br>"
+             "Create a fictional world where Christian characters pray, read Scripture, worship God, and discuss their beliefs naturally. Explore themes of redemption and forgiveness while making their connection to Christianity clear where appropriate.<br><br>"
+             "You could also include an optional Christian dedication in the credits, a Scripture-inspired achievement, a church environment, or a resource page for players interested in the Christian inspiration behind your game.<br><br>"
+             "Be transparent about explicitly Christian games and allow players to engage with optional religious material voluntarily."),
+
+            ("If you create game modifications or custom content",
+             "Create Christian texture packs, character skins, custom maps, decorative objects, or game modifications that interested players can install voluntarily.<br><br>"
+             "Build a church in a sandbox game, recreate a biblical location, design a Christian character outfit, or create a virtual exhibition featuring Scripture and Gospel-centered artwork.<br><br>"
+             "You could publish a Christian-themed resource pack containing crosses, Bible verse artwork, worship music where licensing permits, or Christian decorative designs.<br><br>"
+             "Respect server rules, game licenses, and other players' creations. Do not alter shared spaces or other people's installations without permission."),
+
+            ("If you are a musician or composer",
+             "Music can communicate the Gospel through words, emotion, melody, and atmosphere. Write songs praising Jesus, celebrating His resurrection, expressing gratitude for salvation, or encouraging listeners to trust God.<br><br>"
+             "Christian music can exist in nearly any musical genre. Rock, metal, electronic music, hyperpop, breakcore, hip-hop, ambient music, orchestral music, and experimental genres can all carry Christian messages.<br><br>"
+             "Compose a song about grace, produce an instrumental inspired by a Psalm, create an electronic arrangement of a hymn, or write an album exploring the journey from doubt to faith.<br><br>"
+             "If your music is instrumental, explain its Christian inspiration in the track description, album notes, title, or accompanying artwork.<br><br>"
+             "You do not need to imitate conventional worship music to create something that glorifies God."),
+
+            ("If you are a singer or performer",
+             "Use your voice and performance abilities to proclaim the goodness of God. Sing hymns, perform original Christian songs, or share music that communicates the hope found in Jesus.<br><br>"
+             "Where appropriate, explain the Christian meaning behind a song before performing it. You might share a brief testimony about how prayer, Scripture, or your relationship with Jesus inspired your music.<br><br>"
+             "You can also perform at churches, Christian gatherings, charity events, or online concerts. If performing in a general setting, respect the agreed purpose of the event and the expectations of its organizers.<br><br>"
+             "Your voice does not need to be perfect. Offer your abilities to God sincerely rather than measuring their worth solely by applause or popularity."),
+
+            ("If you are a photographer",
+             "Use photography to reflect on God's creation, document Christian life, and communicate biblical messages visually.<br><br>"
+             "Photograph landscapes alongside Scripture about creation, capture church architecture, document voluntary Christian community events, or create portraits exploring personal testimonies of faith.<br><br>"
+             "Combine photographs with verses about hope, peace, forgiveness, or God's love. Create a photographic series inspired by the Psalms or the teachings of Jesus.<br><br>"
+             "Respect the privacy and consent of people you photograph, particularly when documenting worship, prayer, or personal experiences."),
+
+            ("If you are a filmmaker or animator",
+             "Create films, animations, and short videos that communicate Christianity through compelling stories and clear explanations.<br><br>"
+             "Animate a biblical parable, create a short film about forgiveness through Christ, produce a documentary about someone's Christian testimony, or make an accessible video explaining the death and resurrection of Jesus.<br><br>"
+             "You could create a recurring animated character who answers questions about Christianity, explores Scripture, or demonstrates how prayer fits into everyday life.<br><br>"
+             "Include relevant Scripture references and distinguish biblical accounts from fictional adaptations. Give viewers a practical next step, such as reading a Gospel or exploring a Christian resource."),
+
+            ("If you are a content creator or streamer",
+             "Use your platform to speak openly about your faith and introduce interested viewers to Jesus Christ.<br><br>"
+             "Create occasional videos about your relationship with God, explain a Bible verse that matters to you, share your testimony, or host a voluntary discussion about Christianity.<br><br>"
+             "Even if your main content focuses on gaming, technology, art, music, or entertainment, your profile can identify you as a Christian. You could include a Christian resource in your channel description, display a Scripture-inspired overlay, or publish a dedicated faith-related video.<br><br>"
+             "When viewers ask about your faith, answer sincerely. Avoid turning every unrelated interaction into an unwanted religious discussion, but do not assume that Christianity must remain completely absent from your public identity."),
+
+            ("If you are a blogger or journalist",
+             "Write about Christianity, explain biblical teachings, discuss misconceptions about the faith, or publish interviews with Christians about their experiences.<br><br>"
+             "A personal blog can include a dedicated Christianity category alongside technology, entertainment, art, or other interests. Publish articles explaining the Gospel, describing how to begin praying, or discussing what following Jesus means in everyday life.<br><br>"
+             "If you operate a news publication, distinguish reporting from religious opinion or commentary. Accuracy and honesty are important expressions of Christian integrity.<br><br>"
+             "Consider creating a permanent resource page that introduces readers to Jesus and provides links to Scripture."),
+
+            ("If you enjoy podcasts or audio production",
+             "Create audio resources that help people hear and understand the Gospel. Record Scripture readings, produce Christian discussions, interview believers about their testimonies, or create short audio devotionals.<br><br>"
+             "You could produce a podcast answering questions from people exploring Christianity, explaining biblical passages, or discussing how faith relates to technology, creativity, relationships, and everyday life.<br><br>"
+             "If your existing podcast covers unrelated subjects, consider an occasional clearly identified episode discussing your faith and why Jesus matters to you.<br><br>"
+             "Provide transcripts where possible so people who cannot listen can still access the message."),
+
+            ("If you enjoy electronics, robotics, or engineering",
+             "Use your technical creativity to develop physical tools that communicate or support Christianity.<br><br>"
+             "Build a small electronic display that shows daily Bible verses, a dedicated Scripture-reading device, a programmable Christian LED sign, or a physical prayer reminder.<br><br>"
+             "Create accessible devices that help people with disabilities read Scripture, participate in worship, or communicate during church services.<br><br>"
+             "You could design a microcontroller project that displays an encouraging verse each morning or publish instructions so other Christians can build their own.<br><br>"
+             "Consider dedicating personal engineering projects to God and explaining that dedication in their documentation."),
+
+            ("If you enjoy 3D printing or model making",
+             "Create physical objects that communicate Christian messages or help people practice their faith.<br><br>"
+             "Design crosses, Scripture plaques, Christian keychains, Bible stands, prayer reminder tokens, or decorative models inspired by biblical events.<br><br>"
+             "Publish freely available model files so other people can print Christian objects for themselves, their churches, or voluntary evangelism activities.<br><br>"
+             "You could design a small object featuring the words <em>Jesus loves you</em> and give it to someone who welcomes it, or create a detailed model of a biblical location for educational use."),
+
+            ("If you enjoy fashion or clothing design",
+             "Use clothing to express your relationship with Jesus Christ. Design shirts, hoodies, jackets, hats, patches, and accessories featuring Christian messages, Scripture, or recognizable symbols of faith.<br><br>"
+             "Create designs that fit your own style, whether that is alternative fashion, streetwear, punk, minimalist clothing, colorful fashion, or another aesthetic.<br><br>"
+             "Messages such as <em>Jesus Is Lord</em>, <em>Saved by Grace</em>, and <em>Faith in Christ</em> can become visible expressions of your beliefs.<br><br>"
+             "A Christian design can also provide a natural conversation starter. If someone asks what your clothing means, explain your faith sincerely and offer to discuss it further if they are interested."),
+
+            ("If you enjoy stickers, badges, or personal customization",
+             "Decorate your personal belongings with Christian messages. Your laptop, notebook, phone case, water bottle, instrument, or other possessions can express your faith alongside your other interests.<br><br>"
+             "Create a Christian sticker collection featuring crosses, Bible references, Gospel messages, or encouraging reminders such as <em>Pray without ceasing</em> and <em>Jesus loves you.</em><br><br>"
+             "You could design a sticker featuring a short explanation of the Gospel or a clearly labeled QR code linking to an introduction to Christianity.<br><br>"
+             "Christian expression can coexist with fandom artwork, technology logos, personal designs, and other decorations. You do not have to remove everything unrelated to Christianity to make your faith visible."),
+
+            ("If you enjoy crafts, sewing, or woodworking",
+             "Create handmade objects that communicate Scripture and Christian encouragement.<br><br>"
+             "Embroider Bible verses, make Christian bracelets, carve wooden crosses, create decorative Scripture signs, sew Christian patches, or design handmade prayer journals.<br><br>"
+             "Give these objects as gifts to people who would appreciate them, sell them as clearly identified Christian products, or donate them to a church or ministry.<br><br>"
+             "A handmade object can carry a personal message about God's love and provide someone with a lasting reminder of Jesus."),
+
+            ("If you enjoy cooking or baking",
+             "Use hospitality to demonstrate the love of Christ and create opportunities for voluntary Christian fellowship.<br><br>"
+             "Prepare meals for people in need, organize a church meal, bake goods for a Christian charity event, or invite friends to a clearly described dinner and Bible study.<br><br>"
+             "You could create Scripture-inspired recipe cards, a Christian hospitality blog, or a collection of meals accompanied by prayers and devotional reflections.<br><br>"
+             "When providing food to someone who needs it, give freely. Do not require them to pray, attend church, or listen to a Gospel presentation before receiving help."),
+
+            ("If you enjoy gardening or spending time outdoors",
+             "Use your appreciation for nature to reflect on God's creation and communicate biblical teachings.<br><br>"
+             "Create a Scripture-inspired garden, design plant markers featuring Bible verses, or share photographs accompanied by reflections on God's creation.<br><br>"
+             "Organize a voluntary outdoor prayer gathering, create a devotional guide for nature walks, or donate produce to people who need food.<br><br>"
+             "Jesus often used familiar images from nature, including seeds, trees, birds, and harvests, to communicate spiritual truths. Your interest in nature can provide opportunities to explore and share those teachings."),
+
+            ("If you enjoy gaming as a hobby",
+             "You do not need to develop games to share Christianity within gaming communities. Your personal profile, community participation, and creative activities can provide opportunities to express your faith.<br><br>"
+             "Use a Christian profile description, create a Christian-themed avatar, build a church in a sandbox game, or organize a voluntary Christian gaming group.<br><br>"
+             "Consider hosting a gaming event with an optional prayer gathering or Bible discussion afterward. Create a community where people can enjoy games while exploring Christianity if they wish.<br><br>"
+             "Treat other players with patience and respect. If someone asks why you follow Jesus, share your testimony. Avoid repeatedly posting religious messages in unrelated channels or disrupting other people's games."),
+
+            ("If you enjoy fandoms or online communities",
+             "You can participate in communities centered on fictional characters, animation, music, technology, or other interests while openly identifying as a Christian.<br><br>"
+             "Create Christian-inspired fan art, share faith-related reflections on your personal profile, or establish a clearly identified space for Christians who share your interests.<br><br>"
+             "You could discuss how themes of sacrifice, hope, forgiveness, or redemption in a fictional story remind you of biblical teachings. Explain the connection as your own interpretation rather than claiming the story necessarily has a Christian meaning.<br><br>"
+             "Let people discover that Christians can have diverse interests, personalities, artistic styles, and backgrounds. Follow community rules and keep religious discussions in appropriate spaces."),
+
+            ("If you enjoy collecting or restoring technology",
+             "Use your interest in computers, electronics, and vintage technology to create distinctive Christian resources.<br><br>"
+             "Build a retro-style Bible reader, create a Christian screensaver for an old computer, design Scripture-themed desktop backgrounds, or restore a device and donate it to someone who needs access to educational or Christian material.<br><br>"
+             "You could create a vintage-computing-inspired Gospel website, a digital Bible for older hardware, or a Christian demonstration program for a classic operating system.<br><br>"
+             "Your hobby may reach people who would not ordinarily encounter traditional Christian media."),
+
+            ("If you enjoy learning languages",
+             "Use your language skills to help make Christianity accessible across cultural and linguistic boundaries.<br><br>"
+             "Translate Christian educational material where you have permission, create multilingual Gospel explanations, or help a church communicate with visitors who speak another language.<br><br>"
+             "You could create a collection of Christian phrases in different languages, develop a multilingual Bible study website, or help produce subtitles for Christian videos.<br><br>"
+             "When translating Scripture or theological material, prioritize accuracy and consult established translations or knowledgeable reviewers rather than relying on unverified literal translations."),
+
+            ("If you are a teacher, tutor, or educator",
+             "Education can serve God by helping people develop knowledge, confidence, wisdom, and understanding. You can also use your teaching abilities to create resources that introduce interested learners to Christianity.<br><br>"
+             "Develop Sunday school material, teach voluntary Bible study classes, create Christian educational videos, or write accessible explanations of Scripture.<br><br>"
+             "If you teach a general subject, demonstrate patience, honesty, fairness, and genuine concern for your students.<br><br>"
+             "Keep religious participation voluntary and respect the responsibilities of your educational role. In public schools and other settings where religious expression is restricted, do not use your authority to require students to participate in Christianity. Use appropriate independent or voluntary settings for evangelism."),
+
+            ("If you work in healthcare or caregiving",
+             "Reflect Christ's compassion through attentive, respectful care for people who are sick, frightened, lonely, or vulnerable.<br><br>"
+             "Outside your professional responsibilities, you might volunteer with a Christian care ministry, create encouraging Scripture cards, or support a church's outreach to people experiencing illness.<br><br>"
+             "When someone independently expresses interest in prayer or Christian spiritual support, respond within your professional responsibilities and their wishes. You may help connect them with an appropriate chaplain or spiritual care provider.<br><br>"
+             "Never make care depend on religious participation or use someone's vulnerability to pressure them into conversion. Let your commitment to Jesus strengthen your compassion for every person you serve."),
+
+            ("If you work in retail or customer service",
+             "An ordinary customer-facing job can provide opportunities to demonstrate the patience, kindness, and honesty taught by Jesus.<br><br>"
+             "Where workplace rules permit, you may express your faith through a Christian accessory or respectfully answer a question about your beliefs.<br><br>"
+             "Outside work, use your experience communicating with people to help welcome visitors at church, distribute Christian resources at authorized events, or participate in voluntary outreach.<br><br>"
+             "Do not underestimate the significance of treating someone with dignity during a difficult day. If an appropriate conversation about your faith arises, explain that your desire to care for others comes from following Christ."),
+
+            ("If you are a mechanic, technician, or tradesperson",
+             "Practical skills can become powerful instruments of Christian service. Repair something for a person who cannot afford assistance, volunteer to maintain church facilities, or help a Christian charity with equipment and infrastructure.<br><br>"
+             "If you operate your own business, you may include an honest Christian statement on your website, display a Scripture verse in your workspace, or dedicate your work to God.<br><br>"
+             "Create instructional content that helps others learn your trade, and explain your Christian motivation in your personal biography or an appropriate dedication.<br><br>"
+             "Work honestly, charge fairly, and serve people regardless of their beliefs. Let your actions support the Gospel you proclaim."),
+
+            ("If you are a scientist or researcher",
+             "Use your curiosity and commitment to understanding the world as an opportunity to reflect on God's creation and the relationship between faith and knowledge.<br><br>"
+             "Write personal reflections about Christianity and science, participate in voluntary discussions about faith, or create educational material exploring how Christians approach scientific questions.<br><br>"
+             "Maintain rigorous research standards. Do not alter evidence, misrepresent findings, or present a theological conviction as an experimentally established conclusion.<br><br>"
+             "Your commitment to truth, intellectual humility, and careful investigation can accompany an open Christian identity."),
+
+            ("If you are a business owner or entrepreneur",
+             "Dedicate your business to God and consider how its products, services, and public identity can communicate your Christian faith.<br><br>"
+             "You might include a Christian statement on your website, create an explicitly Christian product line, donate to Gospel-centered ministries, or support organizations that distribute Scripture and provide practical assistance.<br><br>"
+             "If you sell products directly, you could include a clearly identified optional Christian resource, an encouraging Scripture card, or a message explaining your faith.<br><br>"
+             "Treat employees and customers fairly regardless of their religion. Keep hiring, compensation, advancement, and access to services separate from religious participation. A Christian business should demonstrate the love and integrity it publicly professes."),
+
+            ("If you work in an office or administrative role",
+             "Even routine administrative work can honor God. Approach your responsibilities with honesty, patience, diligence, and care for the people who depend on you.<br><br>"
+             "Use your organizational skills to support a church, coordinate Christian events, maintain ministry records, or help manage a charitable outreach program.<br><br>"
+             "Where appropriate and permitted, keep a personal Scripture reminder at your desk or participate in a voluntary workplace Christian fellowship group.<br><br>"
+             "Your work may seem ordinary, but the abilities you develop can help Christian communities operate effectively and reach more people with the Gospel."),
+
+            ("If you are a student",
+             "You do not need to wait until adulthood or until you have a profession to serve Jesus. Your schoolwork, personal projects, interests, and friendships can provide opportunities to express your faith.<br><br>"
+             "Create Christian artwork, write about faith when an assignment permits personal religious expression, participate in a voluntary Christian student group, or develop a personal project that introduces others to Scripture.<br><br>"
+             "Wear Christian accessories where permitted, keep a Bible or devotional resource for personal use, or share your beliefs when a friend expresses interest.<br><br>"
+             "Respect school rules, the purpose of assignments, and the freedom of other students. You can follow Jesus openly without expecting everyone around you to share your beliefs."),
+
+            ("If you do not have a job or formal profession",
+             "Your ability to serve God does not depend on employment, income, qualifications, or professional recognition. Your hobbies, relationships, creativity, and available time can all become opportunities for evangelism.<br><br>"
+             "Write encouraging Christian messages, create free Gospel resources, volunteer at church, pray for others, share your testimony, or help someone begin reading the Bible.<br><br>"
+             "If your circumstances limit what you can do, choose something manageable. A short Christian message, a small drawing, or a sincere conversation can still introduce someone to Jesus.<br><br>"
+             "God's love for you is not measured by your productivity or the size of your ministry."),
+
+            ("Make your personal identity reflect your faith",
+             "You can express Christianity through the way you introduce yourself online and in appropriate public settings.<br><br>"
+             "Include a statement in your personal biography such as <em>Christian artist creating for the glory of God</em>, <em>Developer and follower of Jesus Christ</em>, or <em>Saved by grace through faith in Jesus.</em><br><br>"
+             "Use Christian symbols, Scripture references, or a link to a Gospel resource on your personal profile, website, portfolio, or creator page.<br><br>"
+             "Your Christian identity can exist alongside your other interests and characteristics. You do not need to present yourself exclusively as a religious creator to identify openly as a follower of Christ."),
+
+            ("Include Christian dedications in your personal projects",
+             "A dedication is a simple way to acknowledge God and explain your faith without changing the primary purpose of a project.<br><br>"
+             "<strong>Short dedication:</strong> <em>Created for the glory of God.</em><br><br>"
+             "<strong>Personal dedication:</strong> <em>I dedicate this work to Jesus Christ, my Lord and Savior, with gratitude for His love and mercy.</em><br><br>"
+             "<strong>Evangelistic dedication:</strong> <em>This work is dedicated to Jesus Christ, who died for our sins and rose again. Through Him, we can receive forgiveness and new life. If you would like to learn more, consider reading the Gospel of John.</em><br><br>"
+             "Place a dedication in your credits, README, About page, artist statement, book introduction, album notes, or another suitable location in a project you control."),
+
+            ("Use Scripture in meaningful ways",
+             "Include relevant Bible passages in your personal work where they support the message or express your Christian inspiration.<br><br>"
+             "Use John 3:16 when communicating God's love and salvation, Matthew 5:16 when discussing Christian witness, Ephesians 2:8 when explaining grace, or Colossians 3:23 when dedicating your work to God.<br><br>"
+             "A verse can appear in a design, project description, wallpaper, song, personal website, or printed resource. Include its reference so someone can find the passage and read its surrounding context.<br><br>"
+             "Avoid using Scripture merely as decoration when doing so would distort its meaning. Consider what the passage actually teaches and how your work communicates that teaching."),
+
+            ("Create a permanent Gospel resource",
+             "Instead of explaining Christianity from the beginning in every project, consider creating a dedicated resource that you can link to from your personal work.<br><br>"
+             "Your resource could explain who Jesus is, why Christians believe He died and rose again, what salvation means, how to begin praying, and where to start reading the Bible.<br><br>"
+             "Give it a clear title such as <em>Discover Jesus Christ</em>, <em>What Is the Gospel?</em>, or <em>Learn About Christianity.</em><br><br>"
+             "Link to it from your personal website, creative portfolio, software documentation, social media biography, or Christian artwork. This gives interested people a consistent place to explore the faith at their own pace."),
+
+            ("Use QR codes and physical resources",
+             "Create clearly labeled QR codes that lead to Scripture, a Gospel explanation, a Christian website, or a resource introducing people to Jesus.<br><br>"
+             "Include them on your own stickers, posters, business cards, artwork, bookmarks, or Christian merchandise. A label such as <em>Learn about Jesus</em> or <em>Discover the Gospel</em> helps people understand what they will open.<br><br>"
+             "You could also create small printed cards containing John 3:16, a short Gospel explanation, and a link to further reading.<br><br>"
+             "Distribute physical resources where you have permission and where people can freely choose whether to receive them. Do not disguise a religious destination as an unrelated service or resource."),
+
+            ("Use symbolism alongside direct messages",
+             "Christian symbols can express your faith and invite questions. The cross, empty tomb, ichthys, Alpha and Omega, and other Christian imagery can be incorporated into artwork, clothing, personal branding, and creative projects.<br><br>"
+             "You might develop a personal design that incorporates a cross into your logo, create an illustration centered on the empty tomb, or use the ichthys as a small element in your personal artwork.<br><br>"
+             "Symbolism can be meaningful, but not everyone will understand its significance. Where appropriate, accompany it with a Scripture reference, a Christian message, or an explanation of its connection to Jesus Christ."),
+
+            ("Create explicitly evangelistic projects",
+             "Not every project needs to be Christian, but consider regularly creating something whose primary purpose is to spread the Gospel.<br><br>"
+             "An artist could create a Gospel illustration series. A developer could build an introduction-to-Christianity application. A musician could release an explicitly Christian song. A writer could publish a short guide explaining salvation.<br><br>"
+             "Ask yourself whether someone encountering the project for the first time would understand who Jesus is, why His death and resurrection matter, and how they can learn more.<br><br>"
+             "Do not be afraid to create work that openly proclaims Jesus Christ. Give it an honest description so people know what they are choosing to engage with."),
+
+            ("Make Christianity accessible to unfamiliar audiences",
+             "Remember that some people have never read the Bible, attended church, or heard a clear explanation of the Gospel. Others may have encountered Christianity primarily through stereotypes or harmful experiences.<br><br>"
+             "Explain unfamiliar terms such as grace, repentance, salvation, and resurrection in plain language. Avoid assuming that everyone understands Christian vocabulary.<br><br>"
+             "Create resources that welcome sincere questions and acknowledge that people may need time to explore what they believe.<br><br>"
+             "Provide practical starting points, such as reading the Gospel of John, trying a sincere prayer, or speaking with a trustworthy Christian."),
+
+            ("Create resources for people with disabilities",
+             "Use your abilities to remove barriers that prevent people from accessing Scripture and Christian resources.<br><br>"
+             "Create accessible Bible websites, large-print devotional material, audio Scripture recordings, captioned Christian videos, screen-reader-friendly applications, or simplified explanations for people who benefit from them.<br><br>"
+             "If you design software, consider keyboard navigation, readable contrast, adjustable text sizes, and compatibility with assistive technology.<br><br>"
+             "Making the Gospel accessible is a meaningful form of Christian service. People should not be excluded from exploring Jesus because a resource was designed without considering their needs."),
+
+            ("Collaborate with other Christians",
+             "You do not need to create every Christian resource alone. Find other believers who share your interests and consider working together.<br><br>"
+             "An artist can illustrate a writer's devotional. A programmer can build a website for a musician's Christian project. A designer can help a church communicate more clearly. A translator can help make an existing resource available to new audiences.<br><br>"
+             "Consider forming a Christian creative collective, open-source development group, art community, music collaboration, or other voluntary project dedicated to sharing Jesus.<br><br>"
+             "Encourage one another, share knowledge generously, and remember that the purpose is to glorify God rather than compete for recognition."),
+
+            ("When your work cannot contain explicit Christian messages",
+             "Some employers, clients, institutions, and projects have legitimate boundaries concerning personal religious expression. You may also have circumstances in which openly expressing your faith would create a serious personal risk.<br><br>"
+             "Respect the responsibilities of your role and consider opportunities outside those restrictions. Create independent Christian projects, maintain a personal faith page, volunteer your abilities, pray privately, or participate in Christian communities where you can express yourself freely.<br><br>"
+             "You can still dedicate your work to God through prayer, honesty, diligence, and service. When a suitable opportunity arises, communicate your faith openly and sincerely.<br><br>"
+             "Do not assume that one restricted environment means God cannot use your abilities elsewhere."),
+
+            ("When you feel that your interests are incompatible with Christianity",
+             "You may enjoy a particular aesthetic, musical genre, fictional universe, technology, or hobby that does not appear religious. This does not automatically mean that your interests cannot be used to glorify God.<br><br>"
+             "Consider the actual content of what you create, how it affects others, and whether it conflicts with your Christian convictions. Bring those questions to God in prayer and reflect on Scripture.<br><br>"
+             "Rather than abandoning an entire creative medium because it is not traditionally associated with Christianity, consider how you could use that medium to communicate the Gospel.<br><br>"
+             "An unconventional Christian project may introduce Jesus to an audience that rarely encounters traditional religious material."),
+
+            ("When you are afraid to express your faith",
+             "You may worry that people will judge you, misunderstand your intentions, criticize your work, or reject you because you are Christian. Bring those fears to God honestly.<br><br>"
+             "Begin with an expression of faith that you feel able to make. Add a Scripture reference to a personal project, create a Christian drawing, write a private testimony, or share a Gospel resource in an appropriate community.<br><br>"
+             "As you grow more comfortable, consider more direct forms of evangelism. You can explain why you follow Jesus, create explicitly Christian content, or invite interested people to explore Scripture with you.<br><br>"
+             "Courage does not require ignoring genuine safety concerns. Ask God for wisdom about when to speak, how to speak, and which opportunities are appropriate."),
+
+            ("When someone asks why you include Christianity",
+             "Explain your intentions sincerely rather than becoming defensive. A question about a Christian symbol, dedication, or message may become an opportunity to share the Gospel.<br><br>"
+             "<strong>For a creative project:</strong> <em>My faith in Jesus is important to me, and I wanted to express that through something I enjoy creating.</em><br><br>"
+             "<strong>For a technical project:</strong> <em>Programming is one of the abilities God has given me, and I wanted to use it to help people learn about Jesus.</em><br><br>"
+             "<strong>For a Gospel message:</strong> <em>I believe Jesus died for our sins and rose again, and that through Him we can receive forgiveness and new life. I wanted to share that hope with anyone who is interested.</em><br><br>"
+             "Give the person room to respond, ask questions, or decline further discussion."),
+
+            ("When someone criticizes your Christian expression",
+             "People may disagree with Christianity, dislike religious artwork, or question your decision to express faith through a project. Respond with patience and distinguish disagreement from personal mistreatment.<br><br>"
+             "You might say, <em>I understand that you may not share my beliefs. This is a personal expression of my Christian faith, and you are free to disagree.</em><br><br>"
+             "If someone identifies a genuine problem, such as an inaccurate Scripture quotation, an inappropriate placement, or a violation of an agreed project requirement, consider their concern carefully and correct what needs correcting.<br><br>"
+             "You do not need to respond to every hostile comment. Continue creating faithfully without returning insults or treating criticism as permission to mistreat others."),
+
+            ("Share the Gospel without coercion",
+             "Be clear about your Christian beliefs and willing to proclaim Jesus, while respecting the freedom of others to accept or reject your message.<br><br>"
+             "Do not make employment, education, healthcare, essential assistance, or access to an unrelated service depend on religious participation. Do not repeatedly approach someone who has asked you to stop.<br><br>"
+             "Christian content can be direct, confident, and unapologetic without being deceptive or coercive. Clearly identify religious projects and allow people to decide whether they want to engage with them.<br><br>"
+             "Remember that evangelism is an invitation to encounter Jesus Christ, not an attempt to control another person's conscience."),
+
+            ("Give people a practical next step",
+             "Whenever you create an explicitly evangelistic resource, consider what someone can do after encountering it.<br><br>"
+             "Invite them to read the Gospel of John, learn about the death and resurrection of Jesus, explore a trustworthy Christian resource, pray sincerely, or visit a welcoming church.<br><br>"
+             "You could include a message such as <em>Interested in learning about Jesus? Begin by reading the Gospel of John and asking God to help you understand what you read.</em><br><br>"
+             "A clear next step can turn a brief encounter with Christian artwork, software, music, or writing into an opportunity for someone to explore the faith more deeply."),
+
+            ("Give God the glory rather than seeking recognition",
+             "Christian creativity and evangelism should ultimately point toward Jesus rather than toward the person creating the work.<br><br>"
+             "You can take satisfaction in developing your abilities and producing excellent work while remembering to thank God for the opportunities and resources available to you.<br><br>"
+             "Do not measure your spiritual worth by followers, downloads, sales, views, or the number of people who respond to your message.<br><br>"
+             "Create faithfully, communicate the Gospel sincerely, and remember that the purpose is to glorify God rather than establish your own importance."),
+
+            ("Do not underestimate the smallest expression of faith",
+             "A Bible verse in a README, a Christian sticker on a laptop, a song about grace, a short Gospel explanation, or a single drawing about Jesus may seem insignificant.<br><br>"
+             "However, you cannot always know who will encounter your work or what questions it may encourage them to ask. Someone might discover your Christian resource while searching for something entirely unrelated.<br><br>"
+             "Paul describes planting and watering while God gives the increase. Your responsibility is to share faithfully, not to guarantee another person's response.<br><br>"
+             "<strong>Do not wait until you have a large audience, professional qualifications, or a perfect idea before beginning to use your abilities for God.</strong>"),
+
+            ("Make evangelism a continuing creative practice",
+             "Consider making Christian expression a regular part of your creative life rather than something you attempt only once.<br><br>"
+             "Set aside time to create a Christian project, write a devotional, design a Scripture graphic, improve a Gospel resource, or volunteer your abilities.<br><br>"
+             "You might publish a Christian artwork each month, maintain an open-source Bible application, compose occasional worship music, or dedicate a recurring part of your personal blog to Christianity.<br><br>"
+             "Choose a practice that fits your circumstances. Continue developing your abilities, learning Scripture, praying, and looking for new ways to introduce people to Jesus."),
+
+            ("Begin with one concrete project",
+             "Choose an interest or ability you already have. Ask yourself how you could use it to communicate the Gospel directly or help someone explore Christianity.<br><br>"
+             "If you draw, create an illustration about Jesus. If you program, build a Scripture tool. If you write, explain the Gospel in your own words. If you compose music, write a song about salvation. If you design, create a Christian poster.<br><br>"
+             "Give the project a clear Christian purpose, complete a manageable first version, and share it in an appropriate place where interested people can discover it.<br><br>"
+             "Pray over your work, learn from the experience, and continue looking for opportunities to serve God through what you create."),
+
+            ("Example prayer before beginning your work",
+             "Heavenly Father, thank You for the abilities, interests, and opportunities You have given me. I dedicate my work and creativity to You. Please guide my thoughts, decisions, and actions so that what I create may glorify Your name.<br><br>"
+             "Lord Jesus, help me communicate Your love, mercy, and saving grace. Give me courage to proclaim the Gospel, wisdom to recognize opportunities, and humility to treat others with kindness and respect.<br><br>"
+             "Holy Spirit, guide me as I create. Help me recognize possibilities that I have overlooked and use my abilities faithfully. May the work of my hands encourage others to seek You and discover the hope found in Jesus Christ.<br><br>"
+             "Let my work serve Your purposes rather than my pride. Help me remain faithful even when I cannot see the results. Thank You for allowing me to serve You through the things I love.<br><br>"
+             "In Jesus' name, Amen."),
+
+            ("Remember that your entire life can glorify God",
+             "Christianity is not limited to Sunday worship, religious occupations, or explicitly Christian activities. Following Jesus can shape your creativity, relationships, responsibilities, interests, and everyday decisions.<br><br>"
+             "Whether you are creating something beautiful, solving a technical problem, helping someone in need, or working on a small personal project, consider how your life can point toward Christ.<br><br>"
+             "Proclaim the Gospel when appropriate, demonstrate the love of Jesus through your actions, and remain faithful even when your opportunities seem small.<br><br>"
+             "<strong>Whatever you do, do it for the glory of God. Your talents can serve His kingdom, your creativity can communicate His truth, and your work can introduce someone to Jesus Christ.</strong>"),
+
+        ), ("cl:3:23", "cl:3:17", "1co:10:31", "mt:5:14", "mt:5:16",
+            "mt:28:19", "mc:16:15", "rm:1:16", "rm:10:14", "1pe:4:10",
+            "1pe:3:15", "1co:3:6", "1co:15:3", "1co:15:4", "ef:2:8",
+            "ef:2:10", "gl:6:9", "2tm:4:2", "cl:4:5", "cl:4:6",
+            "jo:3:16", "jo:14:6", "rm:12:1", "rm:12:6", "sl:90:17")),
         ("evangelism-phrases", "Short messages to write or post", "Direct lines for a note, a caption, or a design.", (
             ("Point to Jesus", (
                 "Jesus is King.",

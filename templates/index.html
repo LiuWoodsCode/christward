@@ -60,8 +60,10 @@
       <footer class="home-footer">
         <div>
           <strong>Christward</strong>
-          <small>Server · {{ server_os }} · Python {{ python_version }}</small>
-          <small>Git · {{ git_branch }} · {{ git_commit }} · is dirty: {{ 'true' if git_dirty else 'false' }}</small>
+          <small>A Christian companion for everyday faith. Read or listen to the Bible, save translations for offline reading, track your reading, and explore practical guides to prayer and discipleship.</small>
+          <small>Created for the glory of God. Dedicated to Jesus Christ, our Lord and Savior.</small>
+          <small>{{ git_branch }} · {{ git_commit }} · is dirty: {{ 'true' if git_dirty else 'false' }}</small>
+          <small>{{ server_os }} · Python {{ python_version }} · Server time: </small>
         </div>
         <div class="footer-actions">
           <button id="install" hidden>Install app</button>

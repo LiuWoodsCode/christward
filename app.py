@@ -11,6 +11,7 @@ from chapter_audio import chapter_audio, load_books, voice_catalog
 from extra_guides import extra_sections
 from profiles import profiles
 
+
 app = Flask(__name__)
 app.config["PROFILE_DB"] = Path(app.instance_path) / "reading.sqlite3"
 app.config["CHAPTER_AUDIO_DIR"] = Path(app.instance_path) / "chapter-audio"
@@ -77,13 +78,25 @@ def git_metadata():
     dirty = bool(git("status", "--porcelain"))
     return branch, commit, dirty
 
+@app.get("/debug")
+def debug():
+    client_data = {
+        "ip": request.remote_addr,
+        "user_agent": request.user_agent.string,
+        "language": request.accept_languages.best,
+        "platform": request.headers.get("Sec-CH-UA-Platform", "Unknown").strip('"'),
+        "browser": request.headers.get("Sec-CH-UA", "Unknown"),
+        "mobile": request.headers.get("Sec-CH-UA-Mobile") == "?1",
+        "headers": dict(request.headers),
+    }
+    return client_data
 
 @app.get("/")
 def index():
     git_branch, git_commit, git_dirty = git_metadata()
     return render_template(
         "index.html",
-        server_os=platform.system(),
+        server_os=platform.platform(),
         python_version=platform.python_version(),
         git_branch=git_branch,
         git_commit=git_commit,

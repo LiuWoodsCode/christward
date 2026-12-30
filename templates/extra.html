@@ -32,11 +32,11 @@
                 <section id="extra-step-{{ guide.slug }}-{{ loop.index }}">
                   <h2 tabindex="-1">{{ step[0] }}</h2>
                   {% if step[1] is string %}
-                    <p>{{ step[1] }}</p>
+                    <p>{{ step[1] | safe }}</p>
                   {% else %}
                     <ul class="extra-examples">
                       {% for example in step[1] %}
-                        <li>{{ example }}</li>
+                        <li>{{ example | safe }}</li>
                       {% endfor %}
                     </ul>
                   {% endif %}
