@@ -61,6 +61,7 @@
         <div>
           <strong>Christward</strong>
           <small>Server · {{ server_os }} · Python {{ python_version }}</small>
+          <small>Git · {{ git_branch }} · {{ git_commit }} · is dirty: {{ 'true' if git_dirty else 'false' }}</small>
         </div>
         <div class="footer-actions">
           <button id="install" hidden>Install app</button>

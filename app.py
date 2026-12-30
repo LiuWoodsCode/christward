@@ -1,6 +1,7 @@
 import argparse
 import platform
 import re
+import subprocess
 import ssl
 from pathlib import Path
 
@@ -61,12 +62,32 @@ for entry in CATALOG:
 EDITION_NAMES = {entry["id"]: entry["name"] for entry in CATALOG}
 
 
+def git_metadata():
+    def git(*args):
+        result = subprocess.run(
+            ["git", "-C", str(ROOT), *args],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        return result.stdout.strip() if result.returncode == 0 else ""
+
+    branch = git("branch", "--show-current") or "unknown"
+    commit = git("rev-parse", "HEAD") or "unknown"
+    dirty = bool(git("status", "--porcelain"))
+    return branch, commit, dirty
+
+
 @app.get("/")
 def index():
+    git_branch, git_commit, git_dirty = git_metadata()
     return render_template(
         "index.html",
         server_os=platform.system(),
         python_version=platform.python_version(),
+        git_branch=git_branch,
+        git_commit=git_commit,
+        git_dirty=git_dirty,
         extra_sections=extra_sections(),
     )
 
